@@ -1,51 +1,80 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, Check, ChevronDown, CircleDot, Code2, Gamepad2, Layers3, Menu, MessageCircle, Palette, ShieldCheck, Sparkles, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight, Code2, Command, Gamepad2, Layers3, Menu, X } from "lucide-react";
 
-const services = [
-  { n: "01", icon: MessageCircle, title: "Discord design", desc: "Servers with a clear identity. From channel layouts and role systems to the little details that make a community feel put together.", tags: ["Server setup", "Branding", "Community systems"] },
-  { n: "02", icon: Gamepad2, title: "Roblox design", desc: "Visual direction and interface design for Roblox experiences, built around the way players actually use them.", tags: ["UI design", "Game assets", "Experience polish"] },
-  { n: "03", icon: Palette, title: "Creative work", desc: "A flexible design service for the pieces that bring a project together. Tell us what you have in mind.", tags: ["Graphic design", "Visual identity", "Custom requests"] }
-];
+const invite = "https://discord.gg/zQgeGj2bwg";
 
 export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [faqOpen, setFaqOpen] = useState<number | null>(0);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    return () => { window.removeEventListener("scroll", onScroll); observer.disconnect(); };
+  }, []);
   const closeMenu = () => setMenuOpen(false);
+
   return <main>
-    <div className="ambient ambient-one" /><div className="ambient ambient-two" />
-    <header className="nav-wrap"><nav className="nav shell">
-      <a className="brand" href="#top" aria-label="Kairo Designs home"><span className="brand-mark">K<span>D</span></span><span className="brand-name">KAIRO <b>DESIGNS</b></span></a>
-      <div className="nav-links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
-      <a className="nav-cta" href="https://discord.gg/zQgeGj2bwg" target="_blank" rel="noreferrer">Let’s talk <ArrowUpRight size={15}/></a>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
-    </nav>{menuOpen && <div className="mobile-menu"><a onClick={closeMenu} href="#services">Services</a><a onClick={closeMenu} href="#work">Our work</a><a onClick={closeMenu} href="#about">About</a><a onClick={closeMenu} href="#faq">FAQ</a><a href="https://discord.gg/zQgeGj2bwg">Join our Discord <ArrowUpRight size={15}/></a></div>}</header>
+    <div className="pixel-field" aria-hidden="true" />
+    <header className={`topbar ${scrolled ? "is-scrolled" : ""}`}>
+      <a className="brand" href="#top" aria-label="Kairo Designs home"><span className="brand-mark"><span>K</span><i>D</i></span><span className="brand-name">KAIRO<span>.</span></span></a>
+      <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={18} /> : <Menu size={18} />}</button>
+      <nav className={`nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
+        <a href="#services" onClick={closeMenu}>Services</a><a href="#work" onClick={closeMenu}>Selected work</a><a href="#studio" onClick={closeMenu}>Studio</a>
+      </nav>
+      <a className="nav-cta" href={invite} target="_blank" rel="noreferrer">Join the Discord <ArrowUpRight size={14} /></a>
+    </header>
 
-    <section className="hero shell" id="top">
-      <div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> INDEPENDENT CREATIVE STUDIO <span className="eyebrow-line"/></div>
-        <h1>Good ideas.<br/><span>Better</span> design<span className="green-dot">.</span></h1>
-        <p className="hero-sub">We make digital spaces feel like they belong to you. Design for Discord communities, Roblox experiences and everything in between.</p>
-        <div className="hero-actions"><a className="button-primary" href="https://discord.gg/zQgeGj2bwg" target="_blank" rel="noreferrer">Start a project <ArrowUpRight size={17}/></a><a className="button-quiet" href="#services">Explore what we do <ArrowDown size={16}/></a></div>
-        <div className="hero-foot"><span><i/> BUILT AROUND YOUR VISION</span><span>EST. 2026</span></div>
-      </div>
-      <div className="hero-art" aria-label="Kairo Designs visual identity"><div className="art-grid"/><div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/><div className="art-cross cross-a">+</div><div className="art-cross cross-b">+</div><div className="art-stamp"><span>CREATIVE<br/>STUDIO</span><Asterisk size={22}/></div><div className="monogram"><span>K</span><span>D</span></div><div className="art-bottom"><span>DESIGN WITH INTENT</span><span>KD®</span></div><div className="art-side">KAIRO / VISUAL SYSTEMS / 001</div></div>
-    </section>
+    <div className="site-shell" id="top">
+      <section className="hero">
+        <div className="hero-topline"><span><i className="status-dot" /> INDEPENDENT CREATIVE STUDIO</span><span className="hero-location">DISCORD · ROBLOX · DIGITAL</span></div>
+        <div className="hero-content">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-line" /> GOOD IDEAS, BUILT PROPERLY</p>
+            <h1>Make it<br /><em>mean</em> something<span className="hero-period">.</span></h1>
+            <p className="hero-description">Kairo Designs brings ideas to life through thoughtful design, useful systems and digital experiences that feel right.</p>
+            <div className="hero-actions"><a className="button button-primary" href={invite} target="_blank" rel="noreferrer">Start a conversation <ArrowUpRight size={15} /></a><a className="text-link" href="#services">Explore what we do <ArrowDown size={14} /></a></div>
+          </div>
+          <div className="hero-art" aria-label="Kairo Designs visual identity">
+            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-cross cross-one" /><div className="art-cross cross-two" />
+            <div className="art-core"><span className="core-k">K</span><span className="core-d">D</span><span className="core-caption">KAIRO DESIGNS</span></div>
+            <span className="art-index">KD / 001</span><span className="art-side-note">BUILT WITH INTENT</span><span className="art-spark spark-one" /><span className="art-spark spark-two" />
+          </div>
+        </div>
+        <div className="hero-bottom"><span>DESIGN WITH A REASON. DETAIL WITH PURPOSE.</span><span>SCROLL TO EXPLORE <i className="scroll-mark" /></span></div>
+      </section>
 
-    <div className="ticker"><div className="ticker-track">{Array.from({length:4}).map((_,i)=><span key={i}>DESIGN THAT CONNECTS <b>✳</b> BUILT TO BE REMEMBERED <b>✳</b> KAIRO DESIGNS <b>✳</b></span>)}</div></div>
+      <section className="intro-strip" data-reveal><span className="strip-index">01 / THE APPROACH</span><p>Not just another studio page. We care about the small details, the way things move, and how the finished work feels to use.</p><span className="strip-accent">LESS NOISE. MORE INTENT.</span></section>
 
-    <section className="section shell" id="services"><div className="section-head"><div><div className="eyebrow"><span className="section-index">01</span> WHAT WE DO</div><h2>Made for the<br/><span>places you create.</span></h2></div><p className="section-intro">From the first impression to the smallest detail, we help your project look and feel more like itself.</p></div>
-      <div className="service-list">{services.map((s)=><article className="service-row" key={s.n}><div className="service-number">{s.n}</div><div className="service-icon"><s.icon size={23}/></div><div className="service-main"><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-list">{s.tags.map(t=><span key={t}>{t}</span>)}</div></div><a className="round-link" href="https://discord.gg/zQgeGj2bwg" target="_blank" rel="noreferrer" aria-label={`Ask about ${s.title}`}><ArrowUpRight size={20}/></a></article>)}</div>
-    </section>
+      <section className="content-section" id="services">
+        <div className="section-heading" data-reveal><div><span className="section-index">02</span><span className="section-kicker">WHAT WE DO</span></div><p>Focused work across the places communities spend their time.</p></div>
+        <div className="service-list">
+          <article className="service-row" data-reveal><div className="service-icon"><Command size={21} strokeWidth={1.5} /></div><div className="service-copy"><h2>Discord design</h2><p>Server identity, layouts and considered community experiences. From the first impression to the everyday details.</p></div><span className="service-number">01</span><ArrowUpRight className="service-arrow" size={18} /></article>
+          <article className="service-row" data-reveal><div className="service-icon"><Gamepad2 size={21} strokeWidth={1.5} /></div><div className="service-copy"><h2>Roblox design</h2><p>Visual direction and in-game experiences built to feel cohesive, clear and memorable.</p></div><span className="service-number">02</span><ArrowUpRight className="service-arrow" size={18} /></article>
+          <article className="service-row" data-reveal><div className="service-icon"><Layers3 size={21} strokeWidth={1.5} /></div><div className="service-copy"><h2>Digital experiences</h2><p>Websites, interfaces and supporting systems that bring a project together.</p></div><span className="service-number">03</span><ArrowUpRight className="service-arrow" size={18} /></article>
+        </div>
+      </section>
 
-    <section className="work-section" id="work"><div className="shell work-inner"><div className="eyebrow"><span className="section-index">02</span> SELECTED WORK</div><div className="work-heading"><h2>Work speaks.<br/><span>We’ll let it.</span></h2><p>We’re putting our showcase together. Check back soon to see what we’ve been creating.</p></div><div className="work-empty"><div className="empty-mark"><Layers3 size={29}/><span>KD / ARCHIVE</span></div><div><span className="empty-kicker">THE SHOWCASE IS IN PROGRESS</span><h3>Something good<br/>is taking shape.</h3><p>Our latest projects will be featured here.</p></div><span className="empty-count">COMING<br/>SOON <ArrowUpRight size={18}/></span><div className="empty-corner">KAIRO DESIGNS · 2026</div></div></div></section>
+      <section className="content-section work-section" id="work">
+        <div className="section-heading" data-reveal><div><span className="section-index">03</span><span className="section-kicker">SELECTED WORK</span></div><p>A place for the work to speak for itself.</p></div>
+        <div className="work-empty" data-reveal><div className="work-empty-mark"><Code2 size={22} strokeWidth={1.4} /></div><div><span className="work-label">THE NEXT THING IS TAKING SHAPE</span><h2>Work in progress.</h2><p>We’re putting together a few things worth showing. Check back soon.</p></div><span className="work-empty-index">KD / WORK</span></div>
+      </section>
 
-    <section className="about-section shell" id="about"><div className="about-visual"><div className="about-logo">K<span>D</span></div><div className="about-caption">INDEPENDENT BY DESIGN <span>✳</span></div></div><div className="about-copy"><div className="eyebrow"><span className="section-index">03</span> A LITTLE ABOUT US</div><h2>Not just another<br/><span>design studio.</span></h2><p>Kairo Designs is a creative studio focused on helping online communities and game projects find their look. We care about the details, the experience and making sure the final result feels right for the people behind it.</p><p>No one-size-fits-all templates. Just thoughtful work shaped around your project.</p><a className="text-link" href="https://discord.gg/zQgeGj2bwg" target="_blank" rel="noreferrer">Get to know us <ArrowUpRight size={16}/></a></div></section>
+      <section className="studio-section" id="studio" data-reveal>
+        <div className="studio-top"><span className="section-index">04</span><span className="section-kicker">A LITTLE ABOUT KAIRO</span></div>
+        <div className="studio-content"><h2>Good work should<br />feel <em>effortless.</em></h2><div className="studio-copy"><p>Kairo is a creative studio focused on the details that make digital spaces feel considered. We work across Discord, Roblox and the web, bringing a clear direction to every project.</p><a href={invite} target="_blank" rel="noreferrer" className="text-link">Meet us on Discord <ArrowUpRight size={14} /></a></div></div>
+        <div className="studio-rule"><span>INDEPENDENT BY DESIGN</span><span>MADE TO BE USED, NOT JUST LOOKED AT</span></div>
+      </section>
 
-    <section className="faq-section shell" id="faq"><div className="faq-title"><div className="eyebrow"><span className="section-index">04</span> GOOD TO KNOW</div><h2>Questions?<br/><span>We’ve got you.</span></h2></div><div className="faq-list">{[{q:"How do I get started?",a:"Join our Discord and tell us a little about your project. We’ll help work out what you need and what the next steps look like."},{q:"What do you design?",a:"Our focus is Discord communities, Roblox experiences and supporting creative work. If you have something a little different in mind, ask us."},{q:"Can I see previous work?",a:"We’re preparing the public showcase now. It’ll be updated with real project examples as they’re ready."},{q:"How do I contact the team?",a:"The easiest way is through our Discord server. You can reach the team and discuss your project there."}].map((f,i)=><div className={`faq-item ${faqOpen===i?"is-open":""}`} key={f.q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)}><span>{f.q}</span><ChevronDown size={18}/></button>{faqOpen===i&&<p>{f.a}</p>}</div>)}</div></section>
+      <section className="contact-section" data-reveal><span className="contact-overline">HAVE SOMETHING IN MIND?</span><h2>Let’s make it<br /><em>happen.</em></h2><a href={invite} target="_blank" rel="noreferrer" className="contact-button">Find us on Discord <ArrowUpRight size={16} /></a><div className="contact-glow" aria-hidden="true" /></section>
 
-    <section className="closing shell"><div className="closing-top"><span className="eyebrow"><span className="live-dot"/> HAVE SOMETHING IN MIND?</span><span className="closing-id">KD / LET’S MAKE IT HAPPEN</span></div><h2>Let’s make<br/><span>it stand out.</span></h2><div className="closing-bottom"><p>Have a project in mind? We’d love to hear about it.</p><a className="button-primary" href="https://discord.gg/zQgeGj2bwg" target="_blank" rel="noreferrer">Join the Discord <ArrowUpRight size={17}/></a></div><div className="closing-watermark">KD</div></section>
-
-    <footer className="footer shell"><a className="brand" href="#top"><span className="brand-mark">K<span>D</span></span><span className="brand-name">KAIRO <b>DESIGNS</b></span></a><span className="footer-note">DESIGNED WITH INTENT. MADE TO STAND OUT.</span><div className="footer-links"><a href="https://discord.gg/zQgeGj2bwg" target="_blank" rel="noreferrer">Discord <ArrowUpRight size={13}/></a><a href="#top">Back to top ↑</a></div><span className="copyright">© 2026 KAIRO DESIGNS</span></footer>
+      <footer className="footer"><a className="brand footer-brand" href="#top"><span className="brand-mark"><span>K</span><i>D</i></span><span className="brand-name">KAIRO<span>.</span></span></a><span>© 2026 KAIRO DESIGNS</span><a href={invite} target="_blank" rel="noreferrer">DISCORD <ArrowUpRight size={12} /></a><a className="back-top" href="#top">BACK TO TOP ↑</a></footer>
+    </div>
   </main>;
 }
