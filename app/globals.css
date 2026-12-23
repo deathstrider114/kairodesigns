@@ -158,3 +158,13 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* WebGL aurora background */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero > :not(.ab-canvas) { position: relative; z-index: 1; }
+.ab-canvas { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.ab.ab-ready .ab-canvas { opacity: .88; }
+.ab.ab-fallback { background: radial-gradient(ellipse at 68% 34%, rgba(139,92,246,.19), transparent 54%), #09080d; }
+@media (max-width: 600px) { .hero.ab .ab-canvas { opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .ab-canvas { transition: none; } }
