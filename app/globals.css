@@ -702,3 +702,20 @@ h1, h2, h3, h4, .brand, .nav a, .header-link, .footer,
 @media (max-width: 600px) {
   .team-intro { grid-template-columns: 1fr; gap: 18px; padding: 38px 0; }
 }
+
+
+/* Allow the longer Creative Team label to fit inside the selected nav pill. */
+.nav-app a.nav-active,
+.topbar.is-scrolled .nav-app a.nav-active {
+  flex-basis: 132px;
+  width: 132px;
+  min-width: 132px;
+}
+.nav-app a.nav-active span,
+.topbar.is-scrolled .nav-app a.nav-active span {
+  max-width: 92px;
+}
+.nav-app .nav-highlight,
+.topbar.is-scrolled .nav-app .nav-highlight {
+  width: 132px;
+}
