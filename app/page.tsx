@@ -47,7 +47,7 @@ export default function Home() {
 
       <div className="site-atmosphere" ref={atmosphereRef}>
       <div className="page">
-        <section className="hero" ref={heroRef}>
+        <section className="hero">
           <div className="hero-copy">
             <p className="eyebrow"><span /> KAIRO DESIGNS <span className="eyebrow-muted">CREATIVE STUDIO</span></p>
             <h1>Good design.<br /><span>Good presence.</span></h1>
