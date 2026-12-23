@@ -75,7 +75,7 @@ export default function TeamDirectory({ view }: { view: View }) {
     return (
       <section className="eom-winners" aria-label="Employee of the Month recipients">
         {winners.map((member) => (
-          <article className="eom-winner-card" key={member.id}>
+          <article className="eom-winner-card" key={member.id} onCopy={(event) => event.preventDefault()} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
             <div className="eom-certificate-topline">
               <span>KAIRO DESIGNS</span>
               <span>OFFICIAL RECOGNITION</span>
