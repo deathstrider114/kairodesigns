@@ -4,20 +4,14 @@ export const revalidate = 300;
 
 const GUILD_ID = "1577629240445116496";
 const TEAM_ROLES = [
+  { id: "1577634063857221773", name: "Board of Executives" },
+  { id: "1577641680214040718", name: "Management" },
+  { id: "1582505645729644734", name: "Supervision" },
   { id: "1577680761291538462", name: "Customer Support" },
   { id: "1577680835350503684", name: "Packaging" },
-  { id: "1582505645729644734", name: "Supervision" },
-  { id: "1577641680214040718", name: "Management" },
-  { id: "1577634063857221773", name: "Board of Executives" },
 ];
-const ROLE_PRIORITY = [
-  "1577634063857221773",
-  "1577641680214040718",
-  "1582505645729644734",
-  "1577680761291538462",
-  "1577680835350503684",
-];
-const CREATIVE_ROLE = { id: "1577680835350503684", name: "Packaging" };
+const ROLE_PRIORITY = TEAM_ROLES.map((role) => role.id);
+const CREATIVE_ROLE = { id: "1577677239707898009", name: "Creative Team" };
 const EMPLOYEE_ROLE = { id: "1583167826850615366", name: "Employee of the Month" };
 
 type DiscordUser = {
