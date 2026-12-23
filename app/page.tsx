@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createAuroraBg } from "../lib/aurora-bg.js";
 import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
 
 const invite = "https://discord.gg/zQgeGj2bwg";
 const logo = "https://cdn.discordapp.com/icons/1577629240445116496/a_c930fef643aeb0765f05a433a0c885b8.gif?size=512";
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!heroRef.current) return;
+    const aurora = createAuroraBg(heroRef.current, { variant: "aurora", color: "#8B5CF6", color2: "#A78BFA", accent: "#b8ed69", intensity: 0.72, grain: 0.035, speed: 0.65, scale: 0.55, fps: 30 });
+    return () => aurora.destroy();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -38,7 +46,7 @@ export default function Home() {
       </header>
 
       <div className="page">
-        <section className="hero">
+        <section className="hero" ref={heroRef}>
           <div className="hero-copy">
             <p className="eyebrow"><span /> KAIRO DESIGNS <span className="eyebrow-muted">CREATIVE STUDIO</span></p>
             <h1>Good design.<br /><span>Good presence.</span></h1>
