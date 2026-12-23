@@ -126,13 +126,20 @@ export default function TeamDirectory({ view }: { view: View }) {
           {group.members.length ? (
             <div className="member-grid">
               {group.members.map((member) => (
-                <article className="member-card" key={member.id}>
-                  <img src={member.avatar} alt="" loading="lazy" />
-                  <div className="member-details">
-                    <strong>{member.name}</strong>
-                    <span>@{member.username}</span>
+                <details className="member-card" key={member.id}>
+                  <summary>
+                    <img src={member.avatar} alt="" loading="lazy" />
+                    <span className="member-details">
+                      <strong>{member.name}</strong>
+                      <span>@{member.username}</span>
+                    </span>
+                    <span className="member-expand" aria-hidden="true">+</span>
+                  </summary>
+                  <div className="member-expanded">
+                    <span>{group.name}</span>
+                    <a href={`https://discord.com/users/${member.id}`} target="_blank" rel="noreferrer">View Discord profile <span aria-hidden="true">↗</span></a>
                   </div>
-                </article>
+                </details>
               ))}
             </div>
           ) : (
