@@ -8,10 +8,12 @@ const TEAM_ROLES = [
   { id: "1577641680214040718", name: "Management" },
   { id: "1582505645729644734", name: "Supervision" },
   { id: "1577680761291538462", name: "Customer Support" },
-  { id: "1577680835350503684", name: "Packaging" },
 ];
 const ROLE_PRIORITY = TEAM_ROLES.map((role) => role.id);
-const CREATIVE_ROLE = { id: "1577677239707898009", name: "Creative Team" };
+const CREATIVE_ROLES = [
+  { id: "1577677239707898009", name: "Creative Team" },
+  { id: "1577680835350503684", name: "Packaging" },
+];
 const EMPLOYEE_ROLE = { id: "1583167826850615366", name: "Employee of the Month" };
 
 type DiscordUser = {
@@ -82,11 +84,17 @@ export async function GET(request: Request) {
     const members = await getGuildMembers(token);
 
     if (view === "creative") {
-      const group = members
-        .filter((member) => member.roles.includes(CREATIVE_ROLE.id))
-        .map(present)
-        .sort((a, b) => a.name.localeCompare(b.name));
-      return NextResponse.json({ groups: [{ name: CREATIVE_ROLE.name, members: group }] });
+      const groups = CREATIVE_ROLES.map((role, index) => ({
+        name: role.name,
+        members: members
+          .filter((member) => {
+            const assignedRole = CREATIVE_ROLES.find((candidate) => member.roles.includes(candidate.id));
+            return assignedRole?.id === role.id;
+          })
+          .map(present)
+          .sort((a, b) => a.name.localeCompare(b.name)),
+      }));
+      return NextResponse.json({ groups });
     }
 
     if (view === "employee") {
