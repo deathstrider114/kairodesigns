@@ -559,3 +559,15 @@ img { max-width: 100%; }
   .nav-highlight { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { .nav-highlight,.nav-app a,.nav-app a span { transition:none; } }
+
+
+/* Keep the active navigation pill visibly white in every header state. */
+.nav-app .nav-highlight {
+  background: #f4f0f8 !important;
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: 0 2px 16px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.nav-app a.nav-active,
+.topbar.is-scrolled .nav-app a.nav-active {
+  color: #211a29 !important;
+}
