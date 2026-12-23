@@ -571,3 +571,42 @@ img { max-width: 100%; }
 .topbar.is-scrolled .nav-app a.nav-active {
   color: #211a29 !important;
 }
+
+
+/* The selected nav item owns the full pill width; following icons must sit outside it. */
+.nav-app a,
+.topbar.is-scrolled .nav-app a {
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 42px;
+}
+.nav-app a.nav-active,
+.topbar.is-scrolled .nav-app a.nav-active {
+  flex: 0 0 112px;
+  width: 112px;
+  min-width: 112px;
+  justify-content: flex-start;
+  padding: 0 13px;
+}
+.nav-app a.nav-active span,
+.topbar.is-scrolled .nav-app a.nav-active span {
+  max-width: 72px;
+  opacity: 1;
+  transform: translateX(0);
+}
+.nav-app .nav-highlight,
+.topbar.is-scrolled .nav-app .nav-highlight {
+  width: 112px;
+  height: 40px;
+  transform: translate3d(var(--active-offset, 0px), 0, 0);
+}
+@media (max-width: 600px) {
+  .nav-app a.nav-active,
+  .topbar.is-scrolled .nav-app a.nav-active {
+    flex: 0 0 42px;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+}
