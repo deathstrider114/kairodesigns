@@ -743,3 +743,17 @@ h1, h2, h3, h4, .brand, .nav a, .header-link, .footer,
   .member-grid { grid-template-columns:1fr; }
   .directory-heading h2 { font-size:18px; }
 }
+
+
+/* Give the longer Employee of the Month label room in the active capsule. */
+.nav-app a.nav-employee.nav-active,
+.topbar.is-scrolled .nav-app a.nav-employee.nav-active {
+  flex-basis: 190px;
+  width: 190px;
+  min-width: 190px;
+}
+.nav-app a.nav-employee.nav-active span,
+.topbar.is-scrolled .nav-app a.nav-employee.nav-active span {
+  max-width: 150px;
+}
+.nav-app .nav-highlight:has(+ a.nav-employee.nav-active) { width:190px; }
