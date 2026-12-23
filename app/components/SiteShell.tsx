@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X, House, Palette, FolderOpen, Info, MessageCircle, Users, Brush } from "lucide-react";
+import { ArrowUpRight, Menu, X, House, Palette, FolderOpen, Info, MessageCircle, Users, Brush, Trophy } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home", Icon: House },
@@ -11,6 +11,7 @@ const links = [
   { href: "/work", label: "Work", Icon: FolderOpen },
   { href: "/team", label: "Our Team", Icon: Users },
   { href: "/creative-team", label: "Creative Team", Icon: Brush },
+  { href: "/employee-of-the-month", label: "Employee of the Month", Icon: Trophy },
   { href: "/about", label: "About", Icon: Info },
   { href: "/contact", label: "Contact", Icon: MessageCircle },
 ];
