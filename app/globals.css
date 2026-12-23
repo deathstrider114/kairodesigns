@@ -673,3 +673,32 @@ h1, h2, h3, h4, .brand, .nav a, .header-link, .footer,
   letter-spacing: normal !important;
   text-transform: none;
 }
+
+
+.team-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 58px 0;
+  border-bottom: 1px solid var(--line);
+}
+.team-intro h2 {
+  max-width: 430px;
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+}
+.team-intro p {
+  max-width: 480px;
+  margin: 0;
+  align-self: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.team-roster { padding: 38px 0 12px; }
+.team-roster h2 { margin: 0 0 8px; font-size: 20px; }
+.team-roster p { margin: 0; color: var(--muted); font-size: 13px; }
+@media (max-width: 600px) {
+  .team-intro { grid-template-columns: 1fr; gap: 18px; padding: 38px 0; }
+}
