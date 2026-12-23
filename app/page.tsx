@@ -25,7 +25,6 @@ export default function Home() {
             <div className="hero-bottom"><p>Design for Discord communities, Roblox projects and the people building them.</p><Link className="hero-link" href="/services">Explore services <ArrowDownRight size={17} /></Link></div>
           </div>
           <div className="hero-logo"><img src={logo} alt="Kairo Designs" /></div>
-          <div className="hero-foot"><span>DISCORD · ROBLOX · WEB</span><span>SCROLL TO EXPLORE ↓</span></div>
         </section>
 
         <section className="home-links">
