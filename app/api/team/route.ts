@@ -10,6 +10,13 @@ const TEAM_ROLES = [
   { id: "1577641680214040718", name: "Management" },
   { id: "1577634063857221773", name: "Board of Executives" },
 ];
+const ROLE_PRIORITY = [
+  "1577634063857221773",
+  "1577641680214040718",
+  "1582505645729644734",
+  "1577680761291538462",
+  "1577680835350503684",
+];
 const CREATIVE_ROLE = { id: "1577680835350503684", name: "Packaging" };
 const EMPLOYEE_ROLE = { id: "1583167826850615366", name: "Employee of the Month" };
 
@@ -99,7 +106,7 @@ export async function GET(request: Request) {
     const groups = TEAM_ROLES.map((role) => ({
       name: role.name,
       members: members
-        .filter((member) => member.roles.includes(role.id))
+        .filter((member) => ROLE_PRIORITY.find((roleId) => member.roles.includes(roleId)) === role.id)
         .map(present)
         .sort((a, b) => a.name.localeCompare(b.name)),
     }));
