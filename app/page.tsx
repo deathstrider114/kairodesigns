@@ -8,13 +8,13 @@ const invite = "https://discord.gg/zQgeGj2bwg";
 const logo = "https://cdn.discordapp.com/icons/1577629240445116496/a_c930fef643aeb0765f05a433a0c885b8.gif?size=512";
 
 export default function Home() {
-  const heroRef = useRef<HTMLElement>(null);
+  const atmosphereRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (!heroRef.current) return;
-    const aurora = createAuroraBg(heroRef.current, { variant: "aurora", color: "#8B5CF6", color2: "#A78BFA", accent: "#b8ed69", intensity: 0.72, grain: 0.035, speed: 0.65, scale: 0.55, fps: 30 });
+    if (!atmosphereRef.current) return;
+    const aurora = createAuroraBg(atmosphereRef.current, { variant: "aurora", color: "#8B5CF6", color2: "#A78BFA", accent: "#b8ed69", intensity: 0.82, grain: 0.035, speed: 0.65, scale: 0.55, fps: 30 });
     return () => aurora.destroy();
   }, []);
 
@@ -45,6 +45,7 @@ export default function Home() {
         <a className="header-link" href={invite} target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={15} /></a>
       </header>
 
+      <div className="site-atmosphere" ref={atmosphereRef}>
       <div className="page">
         <section className="hero" ref={heroRef}>
           <div className="hero-copy">
@@ -89,6 +90,7 @@ export default function Home() {
           <a href={invite} target="_blank" rel="noreferrer">DISCORD <ArrowUpRight size={13} /></a>
           <a href="#top">BACK TO TOP ↑</a>
         </footer>
+      </div>
       </div>
     </main>
   );
