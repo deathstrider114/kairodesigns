@@ -757,3 +757,5 @@ h1, h2, h3, h4, .brand, .nav a, .header-link, .footer,
   max-width: 150px;
 }
 .nav-app .nav-highlight:has(+ a.nav-employee.nav-active) { width:190px; }
+
+.nav-app:has(a.nav-employee.nav-active) .nav-highlight { width:190px; }
