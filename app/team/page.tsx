@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteFrame } from "../components/SiteShell";
+import TeamDirectory from "../components/TeamDirectory";
 
 export default function Team() {
   return (
@@ -13,10 +14,7 @@ export default function Team() {
         <h2>Good work comes from good people.</h2>
         <p>Kairo is built around a team of people who care about the details, work well together and take each project seriously.</p>
       </section>
-      <section className="team-roster">
-        <h2>Team members</h2>
-        <p>Team profiles will be added here.</p>
-      </section>
+      <TeamDirectory view="team" />
       <section className="route-cta">
         <div><h2>Want to work with us?</h2></div>
         <Link href="/contact">Get in touch <ArrowUpRight size={17} /></Link>
