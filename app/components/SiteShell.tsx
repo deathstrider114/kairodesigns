@@ -35,7 +35,7 @@ export function SiteHeader() {
       <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close navigation" : "Open navigation"}>{open ? <X size={19} /> : <Menu size={19} />}</button>
       <nav className={`nav nav-app ${open ? "nav-open" : ""}`} aria-label="Main navigation" style={{ "--active-index": active, "--active-offset": `${active * 46}px` } as React.CSSProperties}>
         <span className="nav-highlight" aria-hidden="true" />
-        {links.map((item) => { const selected = pathname === item.href; const Icon = item.Icon; return <Link key={item.href} className={selected ? "nav-active" : ""} href={item.href} aria-current={selected ? "page" : undefined} aria-label={item.label} onClick={() => setOpen(false)}><Icon size={16} strokeWidth={1.8} /><span>{item.label}</span></Link>; })}
+        {links.map((item) => { const selected = pathname === item.href; const Icon = item.Icon; return <Link key={item.href} className={`${selected ? "nav-active" : ""} ${item.href === "/employee-of-the-month" ? "nav-employee" : ""}`} href={item.href} aria-current={selected ? "page" : undefined} aria-label={item.label} onClick={() => setOpen(false)}><Icon size={16} strokeWidth={1.8} /><span>{item.label}</span></Link>; })}
       </nav>
       <a className="header-link" href={invite} target="_blank" rel="noreferrer">Discord <ArrowUpRight size={15} /></a>
     </header>
