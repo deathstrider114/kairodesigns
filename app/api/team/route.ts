@@ -58,7 +58,7 @@ function present(member: DiscordMember) {
     name: member.nick || user.global_name || user.username,
     username: user.username,
     avatar: user.avatar
-      ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
+      ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith("a_") ? "gif" : "png"}?size=128`
       : "https://cdn.discordapp.com/embed/avatars/0.png",
   };
 }
