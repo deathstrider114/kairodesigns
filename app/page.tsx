@@ -14,7 +14,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!atmosphereRef.current) return;
-    const aurora = createAuroraBg(atmosphereRef.current, { variant: "aurora", color: "#50366B", color2: "#80669B", accent: "#624A7A", intensity: 0.82, grain: 0.035, speed: 0.65, scale: 0.55, fps: 30 });
+    const aurora = createAuroraBg(atmosphereRef.current, { variant: "aurora", color: "#60447C", color2: "#9278AC", accent: "#70578B", intensity: 0.82, grain: 0.035, speed: 0.65, scale: 0.55, fps: 30 });
     return () => aurora.destroy();
   }, []);
 
