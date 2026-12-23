@@ -477,3 +477,85 @@ img { max-width: 100%; }
   .nav-app { transition:none; will-change:auto; }
   .nav-highlight { will-change:auto; }
 }
+
+
+/* Persistent, single-track nav: the capsule is the only moving surface. */
+.nav-app {
+  display:flex;
+  width:max-content;
+  gap:4px;
+  padding:5px;
+  background:rgba(30,24,39,.52);
+  border:1px solid rgba(220,210,235,.16);
+  border-radius:16px;
+  box-shadow:0 10px 36px rgba(0,0,0,.14);
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.nav-app a,
+.nav-app a.nav-active,
+.topbar.is-scrolled .nav-app a,
+.topbar.is-scrolled .nav-app a.nav-active {
+  position:relative;
+  display:flex;
+  flex:0 0 42px;
+  width:42px;
+  min-width:42px;
+  min-height:40px;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:0;
+  overflow:visible;
+  color:#c0b7cb;
+  border-radius:11px;
+  transition:color .22s ease;
+}
+.nav-app a.nav-active,
+.topbar.is-scrolled .nav-app a.nav-active { color:#17131d; }
+.nav-app a span {
+  display:block;
+  max-width:0;
+  opacity:0;
+  overflow:hidden;
+  white-space:nowrap;
+  transform:translateX(-5px);
+  transition:max-width .32s ease,opacity .22s ease,transform .32s ease;
+}
+.nav-app a.nav-active span {
+  max-width:72px;
+  opacity:1;
+  transform:translateX(0);
+  transition-delay:.08s;
+}
+.nav-highlight {
+  left:5px;
+  top:5px;
+  width:112px;
+  height:40px;
+  pointer-events:none;
+  transform:translate3d(var(--active-offset,0px),0,0);
+  transition:transform .68s cubic-bezier(.16,1,.3,1);
+  will-change:transform;
+}
+.topbar.is-scrolled .nav-highlight { height:40px; }
+.topbar.is-scrolled {
+  background:rgba(25,20,33,.64);
+  border-color:rgba(220,210,235,.14);
+  backdrop-filter:blur(24px) saturate(150%);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+}
+.topbar.is-scrolled .nav-app { background:rgba(38,30,49,.55); }
+.topbar.is-scrolled .nav-app a,
+.topbar.is-scrolled .nav-app a.nav-active { min-height:40px; flex-basis:42px; width:42px; }
+.topbar.is-scrolled .nav-highlight { width:112px; }
+@media (max-width:600px) {
+  .nav-app { display:none; width:auto; }
+  .nav-app.nav-open { display:flex; flex-direction:column; align-items:stretch; }
+  .nav-app a,.nav-app a.nav-active,.topbar.is-scrolled .nav-app a,.topbar.is-scrolled .nav-app a.nav-active {
+    flex:0 0 42px;width:100%;min-width:0;justify-content:flex-start;padding:0 12px;
+  }
+  .nav-app a span,.nav-app a.nav-active span { max-width:100px;opacity:1;transform:none; }
+  .nav-highlight { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { .nav-highlight,.nav-app a,.nav-app a span { transition:none; } }
