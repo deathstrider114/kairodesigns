@@ -14,53 +14,106 @@ export default function TeamDirectory({ view }: { view: View }) {
 
   useEffect(() => {
     let cancelled = false;
+
     async function load() {
       setLoading(true);
       setError("");
+
       try {
-        const response = await fetch(\`/api/team?view=\${view}\`);
+        const response = await fetch(`/api/team?view=${view}`);
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Couldn't load team members.");
+
+        if (!response.ok) {
+          throw new Error(data.error || "Couldn't load team members.");
+        }
+
         if (!cancelled) setGroups(data.groups || []);
       } catch (err) {
-        if (!cancelled) setError(err instanceof Error ? err.message : "Couldn't load team members.");
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Couldn't load team members.");
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
     }
+
     load();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [view]);
 
-  if (loading) return <div className="directory-state"><RefreshCw size={16} className="directory-spinner" /> Loading members…</div>;
-  if (error) return <div className="directory-state directory-error">{error}</div>;
+  if (loading) {
+    return (
+      <div className="directory-state">
+        <RefreshCw size={16} className="directory-spinner" />
+        Loading members…
+      </div>
+    );
+  }
+
+  if (error) {
+    return <div className="directory-state directory-error">{error}</div>;
+  }
 
   const total = groups.reduce((count, group) => count + group.members.length, 0);
 
   if (view === "employee") {
     const winners = groups.flatMap((group) => group.members);
+
     if (!winners.length) {
-      return <section className="eom-empty"><Trophy size={25} /><h2>No recipient just yet.</h2><p>When someone is selected, their name will appear here.</p></section>;
+      return (
+        <section className="eom-empty" aria-label="Employee of the Month certificate">
+          <div className="eom-certificate-seal"><Trophy size={22} /></div>
+          <span className="eom-certificate-overline">KAIRO DESIGNS · RECOGNITION</span>
+          <h2>Recipient to be announced</h2>
+          <p>The next Employee of the Month will be recognised here.</p>
+        </section>
+      );
     }
+
     return (
       <section className="eom-winners" aria-label="Employee of the Month recipients">
         {winners.map((member) => (
           <article className="eom-winner-card" key={member.id}>
-            <div className="eom-award-mark"><Trophy size={17} /></div>
-            <img src={member.avatar} alt="" loading="lazy" />
-            <div className="eom-winner-copy">
-              <span>Employee of the Month</span>
-              <h2>{member.name}</h2>
-              <p>@{member.username}</p>
+            <div className="eom-certificate-topline">
+              <span>KAIRO DESIGNS</span>
+              <span>OFFICIAL RECOGNITION</span>
             </div>
-            <div className="eom-thanks">Thank you for your contribution.</div>
+            <div className="eom-certificate-rule" />
+            <div className="eom-certificate-body">
+              <div className="eom-award-mark"><Trophy size={22} /></div>
+              <span className="eom-winner-copy-label">CERTIFICATE OF APPRECIATION</span>
+              <h2>Employee of the Month</h2>
+              <p className="eom-certificate-presented">Presented to</p>
+              <div className="eom-certificate-recipient">
+                <img src={member.avatar} alt="" loading="lazy" />
+                <div className="eom-winner-copy">
+                  <strong>{member.name}</strong>
+                  <span>@{member.username}</span>
+                </div>
+              </div>
+              <p className="eom-certificate-message">In recognition of your dedication, effort, and contribution to Kairo Designs.</p>
+            </div>
+            <div className="eom-certificate-bottom">
+              <span>WITH APPRECIATION</span>
+              <span className="eom-certificate-stamp"><Trophy size={16} /></span>
+              <span>KAIRO DESIGNS</span>
+            </div>
           </article>
         ))}
       </section>
     );
   }
 
-  if (!total) return <div className="directory-state"><Users size={17} /> No members have been assigned to this role yet.</div>;
+  if (!total) {
+    return (
+      <div className="directory-state">
+        <Users size={17} />
+        No members have been assigned to this role yet.
+      </div>
+    );
+  }
 
   return (
     <div className="team-directory">
@@ -75,11 +128,16 @@ export default function TeamDirectory({ view }: { view: View }) {
               {group.members.map((member) => (
                 <article className="member-card" key={member.id}>
                   <img src={member.avatar} alt="" loading="lazy" />
-                  <div className="member-details"><strong>{member.name}</strong><span>@{member.username}</span></div>
+                  <div className="member-details">
+                    <strong>{member.name}</strong>
+                    <span>@{member.username}</span>
+                  </div>
                 </article>
               ))}
             </div>
-          ) : <p className="directory-empty">No members in this team yet.</p>}
+          ) : (
+            <p className="directory-empty">No members in this team yet.</p>
+          )}
         </section>
       ))}
     </div>
