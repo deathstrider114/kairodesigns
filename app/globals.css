@@ -418,3 +418,62 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion:reduce) {
   .nav-app,.nav-app a,.nav-app a span,.nav-highlight,.topbar,.topbar .brand { transition:none; }
 }
+
+
+/* Stable grid tracks let the active navigation capsule glide without flex reflow. */
+.nav-app {
+  display: grid;
+  grid-template-columns: var(--nav-columns, 42px 42px 42px 42px 42px);
+  gap: 4px;
+  width: max-content;
+  transition: grid-template-columns .58s cubic-bezier(.22,.8,.2,1), padding .35s ease, background .35s ease, border-color .35s ease;
+  will-change: grid-template-columns;
+}
+.nav-app a,
+.nav-app a.nav-active,
+.topbar.is-scrolled .nav-app a,
+.topbar.is-scrolled .nav-app a.nav-active {
+  width: auto;
+  min-width: 0;
+  flex: initial;
+  padding: 0;
+  justify-content: center;
+  transition: color .22s ease, padding .35s ease;
+}
+.nav-app a.nav-active,
+.topbar.is-scrolled .nav-app a.nav-active {
+  justify-content: flex-start;
+  padding: 0 13px;
+}
+.nav-app a span {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: max-width .34s cubic-bezier(.2,.8,.2,1), opacity .2s ease, transform .34s ease;
+}
+.nav-app a.nav-active span {
+  max-width: 72px;
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: .04s;
+}
+.nav-highlight {
+  width: auto;
+  transform: translateX(var(--active-offset, 0px));
+  transition: transform .58s cubic-bezier(.22,.8,.2,1), width .58s cubic-bezier(.22,.8,.2,1), height .35s ease;
+  will-change: transform,width;
+}
+.topbar.is-scrolled .nav-highlight { height: 36px; }
+@media (max-width:820px) {
+  .nav-app { grid-template-columns: var(--nav-columns, 42px 42px 42px 42px 42px); }
+}
+@media (max-width:600px) {
+  .nav-app { grid-template-columns: 1fr; }
+  .nav-app a,.nav-app a.nav-active,.topbar.is-scrolled .nav-app a,.topbar.is-scrolled .nav-app a.nav-active { justify-content:flex-start; padding:0 12px; }
+  .nav-app a span,.nav-app a.nav-active span { max-width:100px; opacity:1; transform:none; }
+  .nav-highlight { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nav-app { transition:none; will-change:auto; }
+  .nav-highlight { will-change:auto; }
+}
