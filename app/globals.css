@@ -635,3 +635,41 @@ img { max-width: 100%; }
 .contact-icon { color: #c9c3ce; }
 .contact > a { border-color: rgba(220,210,235,.2); }
 .contact > a:hover { background: rgba(255,255,255,.05); border-color: rgba(220,210,235,.38); }
+
+
+/* Use a familiar system sans-serif instead of the stylised display/mono pairing. */
+body,
+button,
+input,
+textarea,
+select {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+h1, h2, h3, h4, .brand, .nav a, .header-link, .footer,
+.contact-label, .service-type, .eyebrow, .work-mark {
+  font-family: Arial, Helvetica, sans-serif !important;
+  letter-spacing: normal !important;
+}
+.hero h1,
+.page-heading h1,
+.about-page-copy h2,
+.contact h2,
+.route-cta h2 {
+  font-weight: 700;
+  letter-spacing: -0.035em !important;
+}
+.hero h1 span,
+.page-heading h1 em,
+.about-page-copy h2 em {
+  color: inherit !important;
+  font-style: normal;
+}
+.hero-foot { display: none !important; }
+.contact-label,
+.service-type,
+.footer {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: normal !important;
+  text-transform: none;
+}
