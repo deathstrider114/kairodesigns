@@ -21,7 +21,6 @@ export default function Home() {
       <SiteFrame>
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow"><span /> KAIRO DESIGNS <span className="eyebrow-muted">CREATIVE STUDIO</span></p>
             <h1>Good design.<br /><span>Good presence.</span></h1>
             <div className="hero-bottom"><p>Design for Discord communities, Roblox projects and the people building them.</p><Link className="hero-link" href="/services">Explore services <ArrowDownRight size={17} /></Link></div>
           </div>
