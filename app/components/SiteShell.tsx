@@ -30,7 +30,7 @@ export function SiteHeader() {
     <header className={`topbar ${scrolled ? "is-scrolled" : ""}`}>
       <Link className="brand" href="/" aria-label="Kairo Designs home"><img src={logo} alt="" /><span>Kairo Designs</span></Link>
       <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close navigation" : "Open navigation"}>{open ? <X size={19} /> : <Menu size={19} />}</button>
-      <nav className={`nav nav-app ${open ? "nav-open" : ""}`} aria-label="Main navigation" style={{ "--active-index": active, "--active-offset": `${active * (scrolled ? 43 : 46)}px`, "--nav-columns": links.map((_, index) => index === active ? (scrolled ? "105px" : "112px") : (scrolled ? "39px" : "42px")).join(" ") } as React.CSSProperties}>
+      <nav className={`nav nav-app ${open ? "nav-open" : ""}`} aria-label="Main navigation" style={{ "--active-index": active, "--active-offset": `${active * 46}px` } as React.CSSProperties}>
         <span className="nav-highlight" aria-hidden="true" />
         {links.map((item) => { const selected = pathname === item.href; const Icon = item.Icon; return <Link key={item.href} className={selected ? "nav-active" : ""} href={item.href} aria-current={selected ? "page" : undefined} aria-label={item.label} onClick={() => setOpen(false)}><Icon size={16} strokeWidth={1.8} /><span>{item.label}</span></Link>; })}
       </nav>
@@ -44,5 +44,5 @@ export function SiteFooter() {
 }
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
-  return <><SiteHeader /><main className="route-main"><div className="page">{children}<SiteFooter /></div></main></>;
+  return <main className="route-main"><div className="page">{children}<SiteFooter /></div></main>;
 }
