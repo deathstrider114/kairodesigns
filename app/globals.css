@@ -610,3 +610,28 @@ img { max-width: 100%; }
     padding: 0 12px;
   }
 }
+
+
+/* Keep typography restrained: no coloured eyebrow dots or scattered accent text. */
+.eyebrow { color: #aaa3b0; }
+.eyebrow > span:first-child { display: none; }
+.eyebrow-muted { color: inherit; }
+.hero h1 span,
+.page-heading h1 em,
+.about-page-copy h2 em { color: inherit; }
+.hero-link,
+.inline-link,
+.route-cta > a,
+.contact > a,
+.header-link { color: #e5e1e9; }
+.hero-link:hover,
+.inline-link:hover,
+.route-cta > a:hover,
+.contact > a:hover,
+.header-link:hover { color: #fff; }
+.service-type,
+.work-empty > a,
+.home-links svg,
+.contact-icon { color: #c9c3ce; }
+.contact > a { border-color: rgba(220,210,235,.2); }
+.contact > a:hover { background: rgba(255,255,255,.05); border-color: rgba(220,210,235,.38); }
