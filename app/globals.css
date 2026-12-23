@@ -719,3 +719,27 @@ h1, h2, h3, h4, .brand, .nav a, .header-link, .footer,
 .topbar.is-scrolled .nav-app .nav-highlight {
   width: 132px;
 }
+
+
+/* Discord-powered team directory */
+.team-directory { padding: 12px 0 20px; }
+.directory-group { padding: 30px 0; border-bottom: 1px solid var(--line); }
+.directory-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.directory-heading h2 { margin:0; font-size:21px; font-weight:600; }
+.directory-heading > span { color:var(--muted); font-size:12px; }
+.member-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+.member-card { display:flex; align-items:center; gap:13px; min-width:0; padding:15px; border:1px solid rgba(220,210,235,.13); border-radius:12px; background:rgba(255,255,255,.025); transition:background .2s ease,border-color .2s ease,transform .2s ease; }
+.member-card:hover { transform:translateY(-2px); background:rgba(255,255,255,.05); border-color:rgba(220,210,235,.28); }
+.member-card > img { width:48px; height:48px; flex:0 0 48px; border-radius:50%; object-fit:cover; background:#211b29; }
+.member-details { display:grid; min-width:0; gap:3px; }
+.member-details strong { overflow:hidden; color:var(--text); font-size:14px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
+.member-details span { overflow:hidden; color:var(--muted); font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.directory-empty { margin:0; color:var(--muted); font-size:13px; }
+.directory-state { display:flex; align-items:center; gap:10px; margin:34px 0; padding:20px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:13px; }
+.directory-error { color:#d9c6c6; }
+.directory-spinner { animation:directory-spin 1s linear infinite; }
+@keyframes directory-spin { to { transform:rotate(360deg); } }
+@media (max-width:600px) {
+  .member-grid { grid-template-columns:1fr; }
+  .directory-heading h2 { font-size:18px; }
+}
