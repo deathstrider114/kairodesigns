@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteFrame } from "../components/SiteShell";
+import TeamDirectory from "../components/TeamDirectory";
 
 export default function CreativeTeam() {
   return (
@@ -13,10 +14,7 @@ export default function CreativeTeam() {
         <h2>Making ideas into something real.</h2>
         <p>Our creative team focuses on the visual side of each project, from the first concept through to the finished design.</p>
       </section>
-      <section className="team-roster">
-        <h2>Creative members</h2>
-        <p>Creative team profiles will be added here.</p>
-      </section>
+      <TeamDirectory view="creative" />
       <section className="route-cta">
         <div><h2>Have a project in mind?</h2></div>
         <Link href="/contact">Talk to Kairo <ArrowUpRight size={17} /></Link>
