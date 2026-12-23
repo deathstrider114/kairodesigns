@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kairo Designs — Made to stand out.",
-  description: "Creative design for Discord communities and Roblox experiences.",
+  title: "Kairo Designs — Design for communities and creators.",
+  description: "Discord, Roblox and web design by Kairo Designs.",
   metadataBase: new URL("https://kairodesigns.vercel.app"),
-  openGraph: { title: "Kairo Designs", description: "Made to stand out.", type: "website" }
+  openGraph: { title: "Kairo Designs", description: "Discord, Roblox and web design.", type: "website" }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
