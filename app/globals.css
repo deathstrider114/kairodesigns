@@ -1433,3 +1433,94 @@ body { background:#0b0b0d; color:#f0eff1; }
   .work-project, .work-project-image img, .work-view-hint, .work-card-arrow { transition: none; }
   .work-lightbox { animation: none; }
 }
+
+
+/* Homepage additions: real work, clear services and a direct team route. */
+.home-section { padding-top: 112px; }
+.home-section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin-bottom:25px; }
+.home-section-heading > div > span,
+.home-team-strip > div > span { color:#aaa5ae; font-size:11px; font-weight:600; letter-spacing:.11em; }
+.home-section-heading h2,
+.home-team-strip h2 { margin:12px 0 0; color:#f0edf3; font-size:clamp(30px,4.5vw,48px); line-height:1.08; font-weight:600; letter-spacing:-.055em; }
+.home-section-heading > a,
+.home-team-strip > a { display:inline-flex; align-items:center; gap:9px; padding-bottom:5px; border-bottom:1px solid rgba(235,231,239,.35); color:#e4e1e7; font-size:12px; white-space:nowrap; transition:gap .2s ease,border-color .2s ease; }
+.home-section-heading > a:hover,
+.home-team-strip > a:hover { gap:14px; border-color:#fff; }
+.home-service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); }
+.home-service-card { position:relative; min-height:174px; padding:24px; border-right:1px solid var(--line); transition:background .2s ease; }
+.home-service-card:last-child { border-right:0; }
+.home-service-card:hover { background:rgba(255,255,255,.035); }
+.home-service-card > span { font-size:20px; font-weight:600; }
+.home-service-card p { max-width:230px; margin:13px 0 22px; color:var(--muted); font-size:13px; line-height:1.7; }
+.home-service-card > svg { position:absolute; right:22px; bottom:22px; color:#aaa5ae; transition:transform .2s ease; }
+.home-service-card:hover > svg { transform:translate(3px,-3px); color:#fff; }
+.home-featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.home-featured-card { position:relative; min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:#101014; }
+.home-featured-image { display:grid; place-items:center; aspect-ratio:4/3; overflow:hidden; background:#0c0c0f; }
+.home-featured-image img { width:100%; height:100%; object-fit:contain; transition:transform .4s ease; }
+.home-featured-card:hover .home-featured-image img { transform:scale(1.035); }
+.home-featured-card > div:nth-child(2) { display:grid; gap:3px; padding:14px 42px 15px 15px; }
+.home-featured-card strong { font-size:14px; font-weight:600; }
+.home-featured-card > div:nth-child(2) span { color:var(--muted); font-size:11px; }
+.home-featured-card > svg { position:absolute; right:15px; bottom:19px; color:#aaa5ae; transition:transform .2s ease; }
+.home-featured-card:hover > svg { transform:translate(3px,-3px); color:#fff; }
+.home-team-strip { display:grid; grid-template-columns:1fr 1fr auto; align-items:end; gap:30px; margin-top:112px; padding:30px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.home-team-strip h2 { font-size:clamp(27px,3.5vw,38px); }
+.home-team-strip > p { max-width:350px; margin:0; color:var(--muted); font-size:13px; line-height:1.8; }
+.home-team-strip > a { justify-self:end; }
+.home-contact { margin-top:90px; }
+
+/* Service pages use three substantial, readable panels instead of numbered rows. */
+.services-showcase { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.service-showcase-card { display:flex; flex-direction:column; min-height:430px; padding:25px 23px 22px; border:1px solid var(--line); border-radius:9px; background:rgba(16,15,20,.72); }
+.service-showcase-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.service-showcase-icon { display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(235,231,239,.17); border-radius:8px; color:#ded9e4; }
+.service-showcase-label { color:#8f8995; font-size:9px; letter-spacing:.1em; }
+.service-showcase-card h2 { margin:30px 0 8px; font-size:27px; font-weight:600; letter-spacing:-.045em; }
+.service-showcase-description { min-height:66px; margin:0; color:var(--muted); font-size:13px; line-height:1.75; }
+.service-showcase-card ul { display:grid; gap:10px; margin:22px 0 25px; padding:18px 0 0; border-top:1px solid var(--line); list-style:none; }
+.service-showcase-card li { position:relative; padding-left:15px; color:#d0cbd4; font-size:12px; line-height:1.5; }
+.service-showcase-card li::before { content:""; position:absolute; top:.62em; left:0; width:5px; height:5px; border-radius:50%; background:#81758d; }
+.service-showcase-card > a { display:inline-flex; align-items:center; gap:8px; width:max-content; margin-top:auto; color:#e4e1e7; font-size:12px; transition:gap .2s ease; }
+.service-showcase-card > a:hover { gap:13px; }
+
+/* Team member cards expand in place with their actual Discord role and profile. */
+.member-card { display:block; min-width:0; }
+.member-card > summary { display:flex; align-items:center; gap:13px; padding:15px 0; list-style:none; cursor:pointer; }
+.member-card > summary::-webkit-details-marker { display:none; }
+.member-card > summary > img { width:42px; height:42px; flex:0 0 42px; border-radius:50%; object-fit:cover; }
+.member-card .member-details { display:flex; flex:1; min-width:0; flex-direction:column; gap:2px; }
+.member-card .member-details strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.member-card .member-details > span { color:var(--muted); font-size:12px; }
+.member-expand { display:grid; place-items:center; width:27px; height:27px; border:1px solid var(--line); border-radius:50%; color:#c9c3cf; font-size:17px; transition:transform .2s ease,background .2s ease; }
+.member-card[open] .member-expand { transform:rotate(45deg); background:rgba(255,255,255,.06); }
+.member-expanded { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px 55px; padding:11px 12px; border-left:1px solid rgba(190,174,211,.28); background:rgba(255,255,255,.025); }
+.member-expanded > span { color:var(--muted); font-size:11px; }
+.member-expanded a { color:#e3dce9; font-size:11px; }
+.member-expanded a:hover { color:#fff; }
+
+@media(max-width:820px) {
+  .home-section { padding-top:85px; }
+  .home-service-grid { grid-template-columns:1fr; }
+  .home-service-card { min-height:135px; border-right:0; border-bottom:1px solid var(--line); }
+  .home-service-card:last-child { border-bottom:0; }
+  .home-featured-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-team-strip { grid-template-columns:1fr 1fr; }
+  .home-team-strip > a { grid-column:2; }
+  .services-showcase { grid-template-columns:1fr; }
+  .service-showcase-card { min-height:0; }
+  .service-showcase-description { min-height:0; }
+}
+@media(max-width:600px) {
+  .home-section { padding-top:70px; }
+  .home-section-heading { align-items:flex-start; flex-direction:column; gap:15px; }
+  .home-section-heading h2 { font-size:34px; }
+  .home-featured-grid { grid-template-columns:1fr; gap:13px; }
+  .home-featured-image { aspect-ratio:16/10; }
+  .home-team-strip { grid-template-columns:1fr; align-items:start; gap:15px; margin-top:75px; }
+  .home-team-strip > a { grid-column:auto; justify-self:start; }
+  .home-contact { margin-top:70px; }
+  .service-showcase-card { padding:21px 18px; }
+  .service-showcase-card h2 { margin-top:23px; }
+  .member-expanded { margin-left:0; }
+}
