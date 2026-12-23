@@ -1,0 +1,115 @@
+import { NextResponse } from "next/server";
+
+export const revalidate = 300;
+
+const GUILD_ID = "1577629240445116496";
+const TEAM_ROLES = [
+  { id: "1577680761291538462", name: "Customer Support" },
+  { id: "1577680835350503684", name: "Packaging" },
+  { id: "1582505645729644734", name: "Supervision" },
+  { id: "1577641680214040718", name: "Management" },
+  { id: "1577634063857221773", name: "Board of Executives" },
+];
+const CREATIVE_ROLE = { id: "1577680835350503684", name: "Packaging" };
+const EMPLOYEE_ROLE = { id: "1583167826850615366", name: "Employee of the Month" };
+
+type DiscordUser = {
+  id: string;
+  username: string;
+  global_name: string | null;
+  avatar: string | null;
+};
+type DiscordMember = {
+  nick: string | null;
+  roles: string[];
+  user: DiscordUser;
+};
+
+async function getGuildMembers(token: string): Promise<DiscordMember[]> {
+  const members: DiscordMember[] = [];
+  let after = "0";
+
+  while (true) {
+    const response = await fetch(
+      `https://discord.com/api/v10/guilds/${GUILD_ID}/members?limit=1000&after=${after}`,
+      {
+        headers: { Authorization: `Bot ${token}` },
+        next: { revalidate: 300 },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`Discord returned ${response.status}`);
+    }
+
+    const batch = (await response.json()) as DiscordMember[];
+    members.push(...batch);
+    if (batch.length < 1000) break;
+    after = batch[batch.length - 1].user.id;
+  }
+
+  return members;
+}
+
+function present(member: DiscordMember) {
+  const user = member.user;
+  return {
+    id: user.id,
+    name: member.nick || user.global_name || user.username,
+    username: user.username,
+    avatar: user.avatar
+      ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
+      : "https://cdn.discordapp.com/embed/avatars/0.png",
+  };
+}
+
+export async function GET(request: Request) {
+  const token = process.env.DISCORD_BOT_TOKEN;
+  if (!token) {
+    return NextResponse.json(
+      { error: "The Discord bot token has not been configured in Vercel." },
+      { status: 503 }
+    );
+  }
+
+  const view = new URL(request.url).searchParams.get("view") || "team";
+  if (!["team", "creative", "employee"].includes(view)) {
+    return NextResponse.json({ error: "Unknown team view." }, { status: 400 });
+  }
+
+  try {
+    const members = await getGuildMembers(token);
+
+    if (view === "creative") {
+      const group = members
+        .filter((member) => member.roles.includes(CREATIVE_ROLE.id))
+        .map(present)
+        .sort((a, b) => a.name.localeCompare(b.name));
+      return NextResponse.json({ groups: [{ name: CREATIVE_ROLE.name, members: group }] });
+    }
+
+    if (view === "employee") {
+      const employees = members
+        .filter((member) => member.roles.includes(EMPLOYEE_ROLE.id))
+        .map(present)
+        .sort((a, b) => a.name.localeCompare(b.name));
+      return NextResponse.json({ groups: [{ name: EMPLOYEE_ROLE.name, members: employees }] });
+    }
+
+    const groups = TEAM_ROLES.map((role) => ({
+      name: role.name,
+      members: members
+        .filter((member) => member.roles.includes(role.id))
+        .map(present)
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    }));
+
+    return NextResponse.json({ groups });
+  } catch (error) {
+    console.error("Kairo Discord directory error:", error);
+    return NextResponse.json(
+      { error: "Couldn't load the Discord team. Check the bot token, server access and Server Members Intent." },
+      { status: 502 }
+    );
+  }
+}
