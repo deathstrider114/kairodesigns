@@ -16,6 +16,12 @@ const CREATIVE_ROLES = [
 ];
 const EMPLOYEE_ROLE = { id: "1583167826850615366", name: "Employee of the Month" };
 
+type DiscordRole = {
+  id: string;
+  name: string;
+  position: number;
+  managed: boolean;
+};
 type DiscordUser = {
   id: string;
   username: string;
@@ -28,24 +34,28 @@ type DiscordMember = {
   user: DiscordUser;
 };
 
+async function discordFetch<T>(path: string, token: string): Promise<T> {
+  const response = await fetch(`https://discord.com/api/v10${path}`, {
+    headers: { Authorization: `Bot ${token}` },
+    next: { revalidate: 300 },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Discord returned ${response.status}`);
+  }
+
+  return (await response.json()) as T;
+}
+
 async function getGuildMembers(token: string): Promise<DiscordMember[]> {
   const members: DiscordMember[] = [];
   let after = "0";
 
   while (true) {
-    const response = await fetch(
-      `https://discord.com/api/v10/guilds/${GUILD_ID}/members?limit=1000&after=${after}`,
-      {
-        headers: { Authorization: `Bot ${token}` },
-        next: { revalidate: 300 },
-      }
+    const batch = await discordFetch<DiscordMember[]>(
+      `/guilds/${GUILD_ID}/members?limit=1000&after=${after}`,
+      token
     );
-
-    if (!response.ok) {
-      throw new Error(`Discord returned ${response.status}`);
-    }
-
-    const batch = (await response.json()) as DiscordMember[];
     members.push(...batch);
     if (batch.length < 1000) break;
     after = batch[batch.length - 1].user.id;
@@ -54,8 +64,14 @@ async function getGuildMembers(token: string): Promise<DiscordMember[]> {
   return members;
 }
 
-function present(member: DiscordMember) {
+function present(member: DiscordMember, rolesById: Map<string, DiscordRole>) {
   const user = member.user;
+  const roles = member.roles
+    .map((roleId) => rolesById.get(roleId))
+    .filter((role): role is DiscordRole => Boolean(role && role.id !== GUILD_ID && !role.managed))
+    .sort((a, b) => b.position - a.position)
+    .map((role) => ({ id: role.id, name: role.name }));
+
   return {
     id: user.id,
     name: member.nick || user.global_name || user.username,
@@ -63,6 +79,7 @@ function present(member: DiscordMember) {
     avatar: user.avatar
       ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith("a_") ? "gif" : "png"}?size=128`
       : "https://cdn.discordapp.com/embed/avatars/0.png",
+    roles,
   };
 }
 
@@ -81,17 +98,22 @@ export async function GET(request: Request) {
   }
 
   try {
-    const members = await getGuildMembers(token);
+    const [members, discordRoles] = await Promise.all([
+      getGuildMembers(token),
+      discordFetch<DiscordRole[]>(`/guilds/${GUILD_ID}/roles`, token),
+    ]);
+    const rolesById = new Map(discordRoles.map((role) => [role.id, role]));
+    const toMember = (member: DiscordMember) => present(member, rolesById);
 
     if (view === "creative") {
-      const groups = CREATIVE_ROLES.map((role, index) => ({
+      const groups = CREATIVE_ROLES.map((role) => ({
         name: role.name,
         members: members
           .filter((member) => {
             const assignedRole = CREATIVE_ROLES.find((candidate) => member.roles.includes(candidate.id));
             return assignedRole?.id === role.id;
           })
-          .map(present)
+          .map(toMember)
           .sort((a, b) => a.name.localeCompare(b.name)),
       }));
       return NextResponse.json({ groups });
@@ -100,7 +122,7 @@ export async function GET(request: Request) {
     if (view === "employee") {
       const employees = members
         .filter((member) => member.roles.includes(EMPLOYEE_ROLE.id))
-        .map(present)
+        .map(toMember)
         .sort((a, b) => a.name.localeCompare(b.name));
       return NextResponse.json({ groups: [{ name: EMPLOYEE_ROLE.name, members: employees }] });
     }
@@ -109,7 +131,7 @@ export async function GET(request: Request) {
       name: role.name,
       members: members
         .filter((member) => ROLE_PRIORITY.find((roleId) => member.roles.includes(roleId)) === role.id)
-        .map(present)
+        .map(toMember)
         .sort((a, b) => a.name.localeCompare(b.name)),
     }));
 
