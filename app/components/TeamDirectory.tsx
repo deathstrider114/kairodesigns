@@ -137,6 +137,7 @@ export default function TeamDirectory({ view }: { view: View }) {
                     <span className="member-expand" aria-hidden="true">+</span>
                   </summary>
                   <div className="member-expanded">
+                    <div className="member-expanded-inner">
                     <div className="member-role-list">
                       <span className="member-role-heading">Assigned Discord roles</span>
                       {member.roles.length ? (
@@ -148,6 +149,7 @@ export default function TeamDirectory({ view }: { view: View }) {
                       )}
                     </div>
                     <a href={`https://discord.com/users/${member.id}`} target="_blank" rel="noreferrer">Discord profile <span aria-hidden="true">↗</span></a>
+                    </div>
                   </div>
                 </details>
               ))}
