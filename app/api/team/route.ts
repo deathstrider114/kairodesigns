@@ -64,9 +64,15 @@ async function getGuildMembers(token: string): Promise<DiscordMember[]> {
   return members;
 }
 
-function present(member: DiscordMember, rolesById: Map<string, DiscordRole>) {
+function present(
+  member: DiscordMember,
+  rolesById: Map<string, DiscordRole>,
+  visibleRoleIds: string[]
+) {
   const user = member.user;
+  const visibleRoles = new Set(visibleRoleIds);
   const roles = member.roles
+    .filter((roleId) => visibleRoles.has(roleId))
     .map((roleId) => rolesById.get(roleId))
     .filter((role): role is DiscordRole => Boolean(role && role.id !== GUILD_ID && !role.managed))
     .sort((a, b) => b.position - a.position)
@@ -103,7 +109,8 @@ export async function GET(request: Request) {
       discordFetch<DiscordRole[]>(`/guilds/${GUILD_ID}/roles`, token),
     ]);
     const rolesById = new Map(discordRoles.map((role) => [role.id, role]));
-    const toMember = (member: DiscordMember) => present(member, rolesById);
+    const toMember = (member: DiscordMember, visibleRoles: { id: string }[]) =>
+      present(member, rolesById, visibleRoles.map((role) => role.id));
 
     if (view === "creative") {
       const groups = CREATIVE_ROLES.map((role) => ({
@@ -113,7 +120,7 @@ export async function GET(request: Request) {
             const assignedRole = CREATIVE_ROLES.find((candidate) => member.roles.includes(candidate.id));
             return assignedRole?.id === role.id;
           })
-          .map(toMember)
+          .map((member) => toMember(member, CREATIVE_ROLES))
           .sort((a, b) => a.name.localeCompare(b.name)),
       }));
       return NextResponse.json({ groups });
@@ -122,7 +129,7 @@ export async function GET(request: Request) {
     if (view === "employee") {
       const employees = members
         .filter((member) => member.roles.includes(EMPLOYEE_ROLE.id))
-        .map(toMember)
+        .map((member) => toMember(member, [EMPLOYEE_ROLE]))
         .sort((a, b) => a.name.localeCompare(b.name));
       return NextResponse.json({ groups: [{ name: EMPLOYEE_ROLE.name, members: employees }] });
     }
@@ -131,7 +138,7 @@ export async function GET(request: Request) {
       name: role.name,
       members: members
         .filter((member) => ROLE_PRIORITY.find((roleId) => member.roles.includes(roleId)) === role.id)
-        .map(toMember)
+        .map((member) => toMember(member, TEAM_ROLES))
         .sort((a, b) => a.name.localeCompare(b.name)),
     }));
 
