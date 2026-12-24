@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { RefreshCw, Users, Trophy } from "lucide-react";
 
 type View = "team" | "creative" | "employee";
-type Member = { id: string; name: string; username: string; avatar: string };
+type MemberRole = { id: string; name: string };
+type Member = { id: string; name: string; username: string; avatar: string; roles: MemberRole[] };
 type Group = { name: string; members: Member[] };
 
 export default function TeamDirectory({ view }: { view: View }) {
@@ -136,8 +137,17 @@ export default function TeamDirectory({ view }: { view: View }) {
                     <span className="member-expand" aria-hidden="true">+</span>
                   </summary>
                   <div className="member-expanded">
-                    <span>{group.name}</span>
-                    <a href={`https://discord.com/users/${member.id}`} target="_blank" rel="noreferrer">View Discord profile <span aria-hidden="true">↗</span></a>
+                    <div className="member-role-list">
+                      <span className="member-role-heading">Assigned Discord roles</span>
+                      {member.roles.length ? (
+                        <div className="member-role-tags">
+                          {member.roles.map((role) => <span className="member-role-tag" key={role.id}>{role.name}</span>)}
+                        </div>
+                      ) : (
+                        <span className="member-no-roles">No additional roles assigned.</span>
+                      )}
+                    </div>
+                    <a href={`https://discord.com/users/${member.id}`} target="_blank" rel="noreferrer">Discord profile <span aria-hidden="true">↗</span></a>
                   </div>
                 </details>
               ))}
