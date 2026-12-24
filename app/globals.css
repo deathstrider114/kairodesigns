@@ -1524,3 +1524,13 @@ body { background:#0b0b0d; color:#f0eff1; }
   .service-showcase-card h2 { margin-top:23px; }
   .member-expanded { margin-left:0; }
 }
+
+
+/* Live Discord role details shown when a team member is expanded. */
+.member-expanded { align-items:flex-start; flex-direction:column; }
+.member-role-list { display:grid; gap:9px; width:100%; }
+.member-role-heading { color:#a9a2af; font-size:10px; letter-spacing:.07em; text-transform:uppercase; }
+.member-role-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.member-role-tag { display:inline-flex; align-items:center; padding:5px 9px; border:1px solid rgba(190,174,211,.2); border-radius:5px; background:rgba(190,174,211,.06); color:#e2dce8; font-size:11px; line-height:1.3; }
+.member-no-roles { color:var(--muted); font-size:11px; }
+.member-expanded > a { align-self:flex-end; }
