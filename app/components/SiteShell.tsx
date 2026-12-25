@@ -29,6 +29,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   const active = Math.max(0, links.findIndex((item) => item.href === pathname));
+  if (pathname.startsWith("/dashboard")) return null;
   return (
     <header className={`topbar ${scrolled ? "is-scrolled" : ""}`}>
       <Link className="brand" href="/" aria-label="Kairo Designs home"><img src={logo} alt="" /><span>Kairo Designs</span></Link>
