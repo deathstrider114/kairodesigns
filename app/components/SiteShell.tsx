@@ -37,7 +37,7 @@ export function SiteHeader() {
         <span className="nav-highlight" aria-hidden="true" />
         {links.map((item) => { const selected = pathname === item.href; const Icon = item.Icon; return <Link key={item.href} className={`${selected ? "nav-active" : ""} ${item.href === "/employee-of-the-month" ? "nav-employee" : ""}`} href={item.href} aria-current={selected ? "page" : undefined} aria-label={item.label} onClick={() => setOpen(false)}><Icon size={16} strokeWidth={1.8} /><span>{item.label}</span></Link>; })}
       </nav>
-      <a className="header-link" href={invite} target="_blank" rel="noreferrer">Discord <ArrowUpRight size={15} /></a>
+      <div className="header-actions"><Link className="header-dashboard" href="/dashboard">Dashboard</Link><a className="header-link" href={invite} target="_blank" rel="noreferrer">Discord <ArrowUpRight size={15} /></a></div>
     </header>
   );
 }
