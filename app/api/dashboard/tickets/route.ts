@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { COOKIE_NAME, readSessionToken } from "../../../../../lib/kairo-session";
+import { COOKIE_NAME, readSessionToken } from "../../../../lib/kairo-session";
 import { neon } from "@neondatabase/serverless";
 export const runtime = "nodejs";
 export async function POST(request:NextRequest) {
