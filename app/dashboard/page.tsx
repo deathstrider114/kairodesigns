@@ -25,14 +25,14 @@ type SessionData = {
   error?: string;
 };
 
-function FeatureLink({ icon: Icon, title, description, href = "https://discord.gg/zQgeGj2bwg" }: {
-  icon: typeof ShoppingBag; title: string; description: string; href?: string;
+function FeatureCard({ icon: Icon, title, description }: {
+  icon: typeof ShoppingBag; title: string; description: string;
 }) {
-  return <a className="dash-feature" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>
+  return <article className="dash-feature">
     <span className="dash-feature-icon"><Icon size={19} strokeWidth={1.7} /></span>
     <span className="dash-feature-copy"><strong>{title}</strong><small>{description}</small></span>
     <ArrowRight size={16} className="dash-feature-arrow" />
-  </a>;
+  </article>;
 }
 
 export default function DashboardPage() {
@@ -107,10 +107,10 @@ export default function DashboardPage() {
         <section className="dash-section" id="orders">
           <div className="dash-section-heading"><div><span>YOUR ACCOUNT</span><h2>Member services</h2></div><p>Available to every Kairo member</p></div>
           <div className="dash-feature-grid">
-            <FeatureLink icon={ShoppingBag} title="Place an order" description="Request a design, package or web project." />
-            <FeatureLink icon={ClipboardList} title="Track your orders" description="See progress and updates on your requests." />
-            <FeatureLink icon={Headset} title="Support tickets" description="Get help from the Kairo team." />
-            <FeatureLink icon={WalletCards} title="Your requests" description="Keep your work and conversations together." />
+            <FeatureCard icon={ShoppingBag} title="Place an order" description="Request a design, package or web project." />
+            <FeatureCard icon={ClipboardList} title="Track your orders" description="See progress and updates on your requests." />
+            <FeatureCard icon={Headset} title="Support tickets" description="Get help from the Kairo team." />
+            <FeatureCard icon={WalletCards} title="Your requests" description="Keep your work and conversations together." />
           </div>
         </section>
 
@@ -118,21 +118,21 @@ export default function DashboardPage() {
           <div className="dash-section-heading"><div><span>ROLE-BASED ACCESS</span><h2>Staff workspace</h2></div><p>Tools unlocked by your Discord roles</p></div>
           <div className="dash-feature-grid">
             {permissions.customerRelations && <>
-              <FeatureLink icon={Headset} title="Customer Relations" description="Customer enquiries, ticket queue and client follow-ups." />
-              <FeatureLink icon={Users} title="Client management" description="View and manage customer conversations." />
+              <FeatureCard icon={Headset} title="Customer Relations" description="Customer enquiries, ticket queue and client follow-ups." />
+              <FeatureCard icon={Users} title="Client management" description="View and manage customer conversations." />
             </>}
             {permissions.designers && <>
-              <FeatureLink icon={Brush} title="Design workspace" description="Your assigned design requests and creative work." />
-              {permissions.packaging && <FeatureLink icon={Package} title="Packaging queue" description="Packaging tasks and assigned deliverables." />}
+              <FeatureCard icon={Brush} title="Design workspace" description="Your assigned design requests and creative work." />
+              {permissions.packaging && <FeatureCard icon={Package} title="Packaging queue" description="Packaging tasks and assigned deliverables." />}
             </>}
-            {permissions.supervision && <FeatureLink icon={ShieldCheck} title="Supervision" description="Review work, support staff and oversee requests." />}
+            {permissions.supervision && <FeatureCard icon={ShieldCheck} title="Supervision" description="Review work, support staff and oversee requests." />}
             {permissions.management && <>
-              <FeatureLink icon={BriefcaseBusiness} title="Management" description="Team operations, workload and service oversight." />
-              <FeatureLink icon={ClipboardList} title="Order management" description="Review incoming orders and assign work." />
+              <FeatureCard icon={BriefcaseBusiness} title="Management" description="Team operations, workload and service oversight." />
+              <FeatureCard icon={ClipboardList} title="Order management" description="Review incoming orders and assign work." />
             </>}
             {permissions.executives && <>
-              <FeatureLink icon={ShieldCheck} title="Executive overview" description="Studio-wide activity and operational oversight." />
-              <FeatureLink icon={Users} title="Team administration" description="People, roles and internal management." />
+              <FeatureCard icon={ShieldCheck} title="Executive overview" description="Studio-wide activity and operational oversight." />
+              <FeatureCard icon={Users} title="Team administration" description="People, roles and internal management." />
             </>}
           </div>
         </section>}
