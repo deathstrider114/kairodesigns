@@ -75,3 +75,37 @@
 @media(max-width:900px){.dash-sidebar{width:205px}.dash-main{margin-left:205px}.dash-content{width:92%}.dash-feature-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.dashboard-page{padding-top:0}.dash-sidebar{position:relative;inset:auto;width:100%;height:auto;padding:14px 18px;border-right:0;border-bottom:1px solid var(--line)}.dash-brand{padding:0}.dash-side-label,.dash-side-link{display:none}.dash-sidebar-bottom{position:absolute;top:13px;right:15px;margin:0;padding:0;border:0}.dash-user-mini img{width:30px;height:30px}.dash-user-mini>span{display:none}.dash-logout{width:31px;height:31px}.dash-main{margin-left:0}.dash-topbar{min-height:57px;padding:0 19px}.dash-content{width:calc(100% - 38px);padding-top:32px}.dash-welcome{align-items:flex-start}.dash-welcome h1{max-width:280px;font-size:31px}.dash-welcome>img{width:43px;height:43px}.dash-section{padding-top:36px}.dash-section-heading{align-items:flex-start;flex-direction:column;gap:6px}.dash-section-heading h2{font-size:21px}.dash-feature-grid{grid-template-columns:1fr}.dash-feature{min-height:77px}.dash-footer{margin-top:45px;font-size:7px}.dashboard-gate-card{padding:29px 24px}}
 @media(prefers-reduced-motion:reduce){.dash-feature,.dash-discord-button,.dash-side-link,.dash-logout{transition:none}}
+
+
+/* Live orders and ticket controls */
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.dash-stats article{display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-radius:8px;background:rgba(18,16,23,.58)}
+.dash-stats article>span,.dash-stats article>small{color:#968d9e;font-size:10px}
+.dash-stats article>strong{font:650 27px "Manrope",sans-serif;letter-spacing:-.05em}
+.dash-action-row{display:flex;gap:9px;margin-top:13px}
+.dash-action-row button,.dash-text-button{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid rgba(190,174,211,.22);border-radius:7px;background:#17131d;color:#e9e2ef;font-size:11px;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.dash-action-row button:hover,.dash-text-button:hover{background:#211a2a;border-color:rgba(190,174,211,.4)}
+.dash-section-heading>button.dash-text-button{color:#d4c2e4}
+.dash-record-list{overflow:hidden;border:1px solid var(--line);border-radius:8px}
+.dash-record-list article{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid rgba(190,174,211,.1)}
+.dash-record-list article:last-child{border-bottom:0}
+.dash-record-icon{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border:1px solid var(--line);border-radius:8px;color:#c7b4d8}
+.dash-record-list article>div{display:grid;gap:3px;min-width:0;flex:1}
+.dash-record-list article>div strong{overflow:hidden;color:#e9e4ed;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.dash-record-list article>div small{color:#968d9e;font-size:10px}
+.dash-record-status{padding:5px 8px;border:1px solid rgba(190,174,211,.18);border-radius:5px;color:#c9b6db;font-size:9px;white-space:nowrap}
+.dash-record-status.completed,.dash-record-status.resolved{color:#b9d4a0;border-color:#52634466}
+.dash-record-status.cancelled,.dash-record-status.closed{color:#a69aa9}
+.dash-empty-state>button{display:flex;align-items:center;gap:7px;margin-left:auto;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#17131d;color:#d9cbe5;font-size:10px;white-space:nowrap;cursor:pointer}
+.dash-modal-backdrop{position:fixed;z-index:60;inset:0;display:grid;place-items:center;padding:20px;background:rgba(4,3,6,.82);backdrop-filter:blur(9px)}
+.dash-modal{position:relative;width:min(500px,100%);max-height:90vh;overflow:auto;padding:30px;border:1px solid rgba(190,174,211,.2);border-radius:12px;background:#121018;box-shadow:0 25px 90px #0009}
+.dash-modal-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border:1px solid var(--line);border-radius:7px;background:transparent;color:#cfc4d8;font-size:22px;cursor:pointer}
+.dash-modal h2{margin:10px 0 7px;font:700 27px "Manrope",sans-serif;letter-spacing:-.05em}
+.dash-modal>p{margin:0 0 20px;color:#a49baa;font-size:12px;line-height:1.7}
+.dash-modal label{display:grid;gap:7px;margin-top:14px;color:#d9d1e0;font-size:11px;font-weight:600}
+.dash-modal input,.dash-modal select,.dash-modal textarea{width:100%;padding:11px 12px;border:1px solid rgba(190,174,211,.2);border-radius:7px;outline:none;background:#0b0910;color:#f0edf3;font:400 12px "DM Sans",sans-serif}
+.dash-modal input:focus,.dash-modal select:focus,.dash-modal textarea:focus{border-color:#a88bc3}
+.dash-modal textarea{resize:vertical}
+.dash-modal>.dash-discord-button{width:100%;margin-top:21px;cursor:pointer}
+.dash-modal>.dash-discord-button:disabled{opacity:.55;cursor:wait}
+@media(max-width:650px){.dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-stats article:last-child{grid-column:1/-1}.dash-action-row{flex-direction:column}.dash-action-row button{justify-content:center}.dash-record-list article{gap:8px;padding:11px 9px}.dash-record-status{max-width:115px;overflow:hidden;text-overflow:ellipsis}.dash-empty-state{align-items:flex-start;flex-wrap:wrap}.dash-empty-state>button{margin-left:55px}.dash-modal{padding:25px 20px}}
