@@ -1,5 +1,7 @@
 "use client";
 
+import "./dashboard.css";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
