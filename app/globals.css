@@ -1575,3 +1575,141 @@ body { background:#0b0b0d; color:#f0eff1; }
 @media(prefers-reduced-motion:reduce) {
   .member-expanded, .member-card > summary, .member-expand { transition: none !important; }
 }
+
+
+/* Mobile navigation: use a full-width labelled list instead of the clipped desktop pill. */
+@media (max-width: 700px) {
+  .topbar {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+
+  .nav-app,
+  .topbar.is-scrolled .nav-app {
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 8px;
+    transform: translateY(-7px);
+    border: 1px solid rgba(235,231,239,.14);
+    border-radius: 12px;
+    background: rgba(17,16,20,.98);
+    box-shadow: 0 18px 48px rgba(0,0,0,.38);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity .22s ease,
+      transform .32s cubic-bezier(.22,.8,.2,1),
+      visibility .22s ease;
+  }
+
+  .nav-app.nav-open,
+  .topbar.is-scrolled .nav-app.nav-open {
+    display: grid;
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-app .nav-highlight,
+  .nav-app:has(a.nav-employee.nav-active) .nav-highlight {
+    display: none;
+  }
+
+  .nav-app a,
+  .nav-app a.nav-active,
+  .topbar.is-scrolled .nav-app a.nav-active,
+  .nav-app a.nav-employee.nav-active,
+  .topbar.is-scrolled .nav-app a.nav-employee.nav-active {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    flex: initial;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #c9c4ce;
+    font-size: 13px;
+    white-space: normal;
+    transition: color .2s ease, background .2s ease;
+  }
+
+  .nav-app a > svg {
+    flex: 0 0 17px;
+  }
+
+  .nav-app a > span,
+  .nav-app a.nav-active span,
+  .topbar.is-scrolled .nav-app a.nav-active span,
+  .nav-app a.nav-employee.nav-active span,
+  .topbar.is-scrolled .nav-app a.nav-employee.nav-active span {
+    display: block;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .nav-app a:hover {
+    color: #fff;
+    background: rgba(255,255,255,.055);
+  }
+
+  .nav-app a[aria-current="page"] {
+    color: #fff;
+    background: rgba(255,255,255,.09);
+  }
+
+  .mobile-menu {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-color: rgba(235,231,239,.16);
+    border-radius: 9px;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+
+  .mobile-menu:active {
+    transform: scale(.94);
+    background: rgba(255,255,255,.08);
+  }
+
+  .header-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Keep everyday interactions consistent and avoid abrupt movement. */
+.nav-app a,
+.header-link,
+.mobile-menu,
+.member-card > summary,
+.member-expand,
+.home-service-card,
+.home-featured-card,
+.service-showcase-card > a,
+.work-project,
+.work-card-arrow {
+  transition-timing-function: cubic-bezier(.22,.8,.2,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-app,
+  .nav-app a,
+  .mobile-menu,
+  .header-link {
+    transition: none !important;
+  }
+}
