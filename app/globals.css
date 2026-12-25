@@ -1713,3 +1713,13 @@ body { background:#0b0b0d; color:#f0eff1; }
     transition: none !important;
   }
 }
+
+
+/* Dashboard entry beside the community link. */
+.header-actions { display:flex; align-items:center; gap:17px; }
+.header-dashboard { color:#e7e1ed; font-size:11px; font-weight:600; transition:color .2s ease; }
+.header-dashboard:hover { color:#fff; }
+@media(max-width:700px) {
+  .header-actions { gap:12px; }
+  .header-dashboard { font-size:10px; }
+}
