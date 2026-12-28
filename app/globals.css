@@ -2313,8 +2313,6 @@ a:focus-visible,button:focus-visible { outline:2px solid #cbb1e5;outline-offset:
     radial-gradient(ellipse at 10% 0%,rgba(87,66,110,.12),transparent 34%),
     #09080d;
 }
-.home-atmosphere > .ab-canvas { display:none!important; }
-.home-atmosphere::before,.home-atmosphere::after { display:none!important; }
 .hero {
   min-height:740px;
   grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
@@ -2467,4 +2465,31 @@ a:focus-visible,button:focus-visible { outline:2px solid #cbb1e5;outline-offset:
 @media(prefers-reduced-motion:reduce) {
   .hero-copy,.hero-logo { animation:none!important; }
   .hero-logo:hover img,.home-featured-card:hover .home-featured-image img { transform:none; }
+}
+
+
+/* Keep the original aurora animation behind the simplified homepage. */
+.home-atmosphere > .ab-canvas {
+  position:absolute;
+  z-index:0;
+  top:0;
+  left:0;
+  width:100%;
+  height:1550px;
+  max-width:none;
+  display:block;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .9s ease;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);
+}
+.home-atmosphere.ab-ready > .ab-canvas { opacity:.92; }
+.home-atmosphere.ab-fallback > .ab-canvas { display:none; }
+.home-atmosphere > .page { position:relative;z-index:1; }
+@media(max-width:600px) {
+  .home-atmosphere > .ab-canvas { height:1750px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-atmosphere > .ab-canvas { transition:none; }
 }
