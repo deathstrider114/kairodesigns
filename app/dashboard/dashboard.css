@@ -144,3 +144,30 @@
 @media(max-width:650px) {
   .dash-sidebar { background:rgba(12,10,16,.84); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
 }
+
+
+/* Dashboard: matching glass panels and calmer hover transitions */
+.dashboard-page {
+  background:
+    radial-gradient(ellipse 65% 40% at 65% -10%,rgba(108,76,145,.18),transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 75%,rgba(80,58,112,.11),transparent 70%),
+    #09080d;
+}
+.dashboard-gate-card,.dash-feature,.dash-stats article,.dash-record-list,.dash-modal,.dash-empty-state {
+  border:1px solid rgba(222,207,242,.17);
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 60%),rgba(24,19,32,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 18px 48px rgba(0,0,0,.2);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.dash-sidebar { background:rgba(12,9,17,.76);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px); }
+.dash-topbar { background:rgba(9,8,13,.68);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px); }
+.dash-feature { border-radius:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s ease,background .3s ease,box-shadow .3s ease; }
+.dash-feature:hover { transform:translateY(-4px);border-color:rgba(211,185,237,.36);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025)),rgba(31,24,42,.85);box-shadow:0 22px 50px rgba(0,0,0,.25),0 0 30px rgba(143,103,190,.08); }
+.dash-feature-icon,.dash-record-icon { border-radius:11px;background:rgba(255,255,255,.055); }
+.dash-stats article,.dash-record-list { border-radius:13px; }
+.dash-record-list { overflow:hidden; }
+.dash-modal { border-radius:17px; }
+.dash-action-row button,.dash-text-button,.dash-empty-state>button { border-radius:10px;background:rgba(255,255,255,.055);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px); }
+.dash-action-row button:hover,.dash-text-button:hover,.dash-empty-state>button:hover { border-color:rgba(211,185,237,.36);background:rgba(170,139,208,.15); }
+@media(prefers-reduced-motion:reduce) { .dash-feature { transition:none!important; } }
