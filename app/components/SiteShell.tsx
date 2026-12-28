@@ -9,9 +9,9 @@ const links = [
   { href: "/", label: "Home", Icon: House },
   { href: "/services", label: "Services", Icon: Palette },
   { href: "/work", label: "Work", Icon: FolderOpen },
-  { href: "/team", label: "Our Team", Icon: Users },
-  { href: "/creative-team", label: "Creative Team", Icon: Brush },
-  { href: "/employee-of-the-month", label: "Employee of the Month", Icon: Trophy },
+  { href: "/team", label: "Team", Icon: Users },
+  { href: "/creative-team", label: "Design Team", Icon: Brush },
+  { href: "/employee-of-the-month", label: "Staff Spotlight", Icon: Trophy },
   { href: "/about", label: "About", Icon: Info },
   { href: "/contact", label: "Contact", Icon: MessageCircle },
 ];
@@ -44,7 +44,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  return <footer className="footer site-footer"><Link className="brand footer-brand" href="/"><img src={logo} alt="" /><span>Kairo Designs</span></Link><span>© 2026 KAIRO DESIGNS</span><Link href="/contact">GET IN TOUCH ↗</Link><a href={invite} target="_blank" rel="noreferrer">DISCORD ↗</a></footer>;
+  return <footer className="footer site-footer"><Link className="brand footer-brand" href="/"><img src={logo} alt="" /><span>Kairo Designs</span></Link><span>© 2026 Kairo Designs</span><Link href="/contact">Contact ↗</Link><a href={invite} target="_blank" rel="noreferrer">Discord ↗</a></footer>;
 }
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
