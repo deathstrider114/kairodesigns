@@ -41,7 +41,7 @@ export default function Home() {
 
         <section className="home-section home-services">
           <div className="home-section-heading">
-            <div><span>OUR SERVICES</span><h2>A bit of everything.<br />Done properly.</h2></div>
+            <div><h2>A bit of everything.<br />Done properly.</h2></div>
             <Link href="/services">See all services <ArrowUpRight size={16} /></Link>
           </div>
           <div className="home-service-grid">
@@ -57,7 +57,7 @@ export default function Home() {
 
         <section className="home-section home-featured-work">
           <div className="home-section-heading">
-            <div><span>RECENT PROJECTS</span><h2>Some of our<br />recent work.</h2></div>
+            <div><h2>Some of our<br />recent work.</h2></div>
             <Link href="/work">More projects <ArrowUpRight size={16} /></Link>
           </div>
           <div className="home-featured-grid">
@@ -72,7 +72,7 @@ export default function Home() {
         </section>
 
         <section className="home-team-strip">
-          <div><span>THE TEAM</span><h2>Meet the people<br />behind Kairo.</h2></div>
+          <div><h2>Meet the people<br />behind Kairo.</h2></div>
           <p>Get to know the people working across our creative, support and management teams.</p>
           <Link href="/team">See the team <ArrowUpRight size={17} /></Link>
         </section>
