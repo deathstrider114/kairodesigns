@@ -109,3 +109,38 @@
 .dash-modal>.dash-discord-button{width:100%;margin-top:21px;cursor:pointer}
 .dash-modal>.dash-discord-button:disabled{opacity:.55;cursor:wait}
 @media(max-width:650px){.dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-stats article:last-child{grid-column:1/-1}.dash-action-row{flex-direction:column}.dash-action-row button{justify-content:center}.dash-record-list article{gap:8px;padding:11px 9px}.dash-record-status{max-width:115px;overflow:hidden;text-overflow:ellipsis}.dash-empty-state{align-items:flex-start;flex-wrap:wrap}.dash-empty-state>button{margin-left:55px}.dash-modal{padding:25px 20px}}
+
+
+/* Softer glass surfaces for the account area */
+.dashboard-gate-card,
+.dash-feature,
+.dash-stats article,
+.dash-record-list,
+.dash-modal,
+.dash-empty-state {
+  border-color:rgba(220,207,239,.12);
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),rgba(21,17,28,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 38px rgba(0,0,0,.12);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.dash-sidebar { background:rgba(12,10,16,.78); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); }
+.dash-topbar { background:rgba(9,8,13,.68); }
+.dash-feature { border-radius:12px; padding:17px; }
+.dash-feature:hover { border-color:rgba(196,169,226,.28); background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02)),rgba(29,23,38,.72); }
+.dash-feature-icon,.dash-record-icon { border-radius:10px; background:rgba(255,255,255,.035); }
+.dash-stats article { border-radius:12px; }
+.dash-record-list { border-radius:12px; }
+.dash-modal { border-radius:16px; }
+.dash-action-row button,.dash-text-button,.dash-empty-state>button {
+  border-color:rgba(220,207,239,.15);
+  border-radius:9px;
+  background:rgba(255,255,255,.045);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.dash-action-row button:hover,.dash-text-button:hover,.dash-empty-state>button:hover { background:rgba(170,139,208,.12); border-color:rgba(196,169,226,.32); }
+.dashboard-gate-card { border-radius:17px; }
+@media(max-width:650px) {
+  .dash-sidebar { background:rgba(12,10,16,.84); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+}
