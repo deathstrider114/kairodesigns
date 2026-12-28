@@ -7,13 +7,13 @@ export default function EmployeeOfTheMonth() {
   return (
     <SiteFrame>
       <section className="page-heading">
-        <div className="eom-kicker"><Trophy size={15} /> Team recognition</div>
-        <h1>Employee of the Month</h1>
-        <p className="page-intro">A thank-you to someone who's put in the extra effort.</p>
+        <div className="eom-kicker"><Trophy size={15} /> Staff spotlight</div>
+        <h1>Staff spotlight</h1>
+        <p className="page-intro">A shout-out to a team member who's been doing great work.</p>
       </section>
       <TeamDirectory view="employee" />
       <section className="route-cta">
-        <div><h2>Be part of the team.</h2></div>
+        <div><h2>Want to work with us?</h2></div>
         <Link href="/contact">Get in touch <ArrowUpRight size={17} /></Link>
       </section>
     </SiteFrame>
