@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { createAuroraBg } from "../lib/aurora-bg.js";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteFrame } from "./components/SiteShell";
@@ -19,8 +21,26 @@ const services = [
 ];
 
 export default function Home() {
+  const atmosphereRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!atmosphereRef.current) return;
+    const aurora = createAuroraBg(atmosphereRef.current, {
+      variant: "aurora",
+      color: "#60447C",
+      color2: "#9278AC",
+      accent: "#70578B",
+      intensity: 0.82,
+      grain: 0.035,
+      speed: 0.65,
+      scale: 0.55,
+      fps: 30,
+    });
+    return () => aurora.destroy();
+  }, []);
+
   return (
-    <div className="home-atmosphere">
+    <div className="home-atmosphere" ref={atmosphereRef}>
       <SiteFrame>
         <section className="hero">
           <div className="hero-copy">
