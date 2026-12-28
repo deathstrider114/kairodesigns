@@ -50,7 +50,11 @@ export default function Home() {
               <Link className="hero-link" href="/services">Our services <ArrowUpRight size={17} /></Link>
             </div>
           </div>
-          <div className="hero-logo"><img src={logo} alt="Kairo Designs" /></div>
+          <div className="hero-art" aria-label="Selected Kairo design work">
+            <div className="hero-art-main"><img src="https://i.postimg.cc/htq03K7Y/pdpinfraction.png" alt="PDP Infraction project preview" /></div>
+            <div className="hero-art-secondary"><img src="https://i.postimg.cc/wTNVV13V/seshyv2.png" alt="Seshy V2 project preview" /></div>
+            <div className="hero-art-mark"><img src={logo} alt="Kairo Designs" /></div>
+          </div>
         </section>
 
         <section className="home-links">
@@ -61,8 +65,8 @@ export default function Home() {
 
         <section className="home-section home-services">
           <div className="home-section-heading">
-            <div><h2>A bit of everything.<br />Done properly.</h2></div>
-            <Link href="/services">See all services <ArrowUpRight size={16} /></Link>
+            <div><h2>From the server<br />to the screen.</h2><p>Different projects, one team that cares about the details.</p></div>
+            <Link href="/services">Explore services <ArrowUpRight size={16} /></Link>
           </div>
           <div className="home-service-grid">
             {services.map((service) => (
@@ -77,8 +81,8 @@ export default function Home() {
 
         <section className="home-section home-featured-work">
           <div className="home-section-heading">
-            <div><h2>Some of our<br />recent work.</h2></div>
-            <Link href="/work">More projects <ArrowUpRight size={16} /></Link>
+            <div><h2>Made at Kairo.</h2><p>A few things we've had the chance to work on.</p></div>
+            <Link href="/work">View all work <ArrowUpRight size={16} /></Link>
           </div>
           <div className="home-featured-grid">
             {featuredWork.map((project) => (
