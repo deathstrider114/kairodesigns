@@ -36,6 +36,24 @@ export default function Home() {
       scale: 0.55,
       fps: 30,
     });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const revealItems = atmosphereRef.current.querySelectorAll("[data-reveal]");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+      revealItems.forEach((item) => observer.observe(item));
+      atmosphereRef.current.classList.add("motion-ready");
+      return () => {
+        observer.disconnect();
+        aurora.destroy();
+      };
+    }
     return () => aurora.destroy();
   }, []);
 
@@ -51,16 +69,24 @@ export default function Home() {
               <Link className="hero-link" href="/services">Our services <ArrowUpRight size={17} /></Link>
             </div>
           </div>
-          <div className="hero-logo"><img src={logo} alt="Kairo Designs" /></div>
+          <div className="hero-visual" aria-label="Kairo Designs visual identity">
+            <div className="hero-orbit hero-orbit-one" />
+            <div className="hero-orbit hero-orbit-two" />
+            <span className="hero-orbit-point hero-orbit-point-one" />
+            <span className="hero-orbit-point hero-orbit-point-two" />
+            <div className="hero-logo"><img src={logo} alt="Kairo Designs" /></div>
+            <span className="hero-float-tag hero-float-tag-top">CREATIVE STUDIO</span>
+            <span className="hero-float-tag hero-float-tag-bottom">EST. 2024 <i /> MADE TO STAND OUT</span>
+          </div>
         </section>
 
-        <section className="home-links">
+        <section className="home-links" data-reveal>
           <Link href="/services"><span><strong>Services</strong><small>What we can help with</small></span><ArrowUpRight /></Link>
           <Link href="/work"><span><strong>Work</strong><small>Recent projects</small></span><ArrowUpRight /></Link>
           <Link href="/about"><span><strong>About</strong><small>Who we are</small></span><ArrowUpRight /></Link>
         </section>
 
-        <section className="home-section home-services">
+        <section className="home-section home-services" data-reveal>
           <div className="home-section-heading">
             <div><span>OUR SERVICES</span><h2>A bit of everything.<br />Done properly.</h2></div>
             <Link href="/services">See all services <ArrowUpRight size={16} /></Link>
@@ -76,7 +102,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-section home-featured-work">
+        <section className="home-section home-featured-work" data-reveal>
           <div className="home-section-heading">
             <div><span>RECENT PROJECTS</span><h2>Some of our<br />recent work.</h2></div>
             <Link href="/work">More projects <ArrowUpRight size={16} /></Link>
@@ -92,13 +118,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-team-strip">
+        <section className="home-team-strip" data-reveal>
           <div><span>THE TEAM</span><h2>Meet the people<br />behind Kairo.</h2></div>
           <p>Get to know the people working across our creative, support and management teams.</p>
           <Link href="/team">See the team <ArrowUpRight size={17} /></Link>
         </section>
 
-        <section className="contact home-contact"><div><h2>Need a hand with a project?</h2><p>Send us a message on Discord.</p></div><Link href="/contact">Get in touch <ArrowUpRight size={17} /></Link></section>
+        <section className="contact home-contact" data-reveal><div><h2>Need a hand with a project?</h2><p>Send us a message on Discord.</p></div><Link href="/contact">Get in touch <ArrowUpRight size={17} /></Link></section>
       </SiteFrame>
     </div>
   );
