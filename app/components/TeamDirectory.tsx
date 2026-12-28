@@ -66,9 +66,9 @@ export default function TeamDirectory({ view }: { view: View }) {
       return (
         <section className="eom-empty" aria-label="Employee of the Month certificate">
           <div className="eom-certificate-seal"><Trophy size={22} /></div>
-          <span className="eom-certificate-overline">KAIRO DESIGNS · RECOGNITION</span>
-          <h2>Recipient to be announced</h2>
-          <p>The next Employee of the Month will be recognised here.</p>
+          <span className="eom-certificate-overline">STAFF SPOTLIGHT</span>
+          <h2>No one featured yet</h2>
+          <p>Check back soon to see who we're recognising.</p>
         </section>
       );
     }
@@ -79,12 +79,12 @@ export default function TeamDirectory({ view }: { view: View }) {
           <article className="eom-winner-card" key={member.id} onCopy={(event) => event.preventDefault()} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
             <div className="eom-certificate-topline">
               <span>KAIRO DESIGNS</span>
-              <span>OFFICIAL RECOGNITION</span>
+              <span>TEAM SPOTLIGHT</span>
             </div>
             <div className="eom-certificate-rule" />
             <div className="eom-certificate-body">
               <div className="eom-award-mark"><Trophy size={22} /></div>
-              <span className="eom-winner-copy-label">CERTIFICATE OF APPRECIATION</span>
+              <span className="eom-winner-copy-label">A THANK-YOU FROM THE TEAM</span>
               <h2>Employee of the Month</h2>
               <p className="eom-certificate-presented">Presented to</p>
               <div className="eom-certificate-recipient">
@@ -94,10 +94,10 @@ export default function TeamDirectory({ view }: { view: View }) {
                   <span>@{member.username}</span>
                 </div>
               </div>
-              <p className="eom-certificate-message">In recognition of your dedication, effort, and contribution to Kairo Designs.</p>
+              <p className="eom-certificate-message">Thanks for the time and effort you've put into the team.</p>
             </div>
             <div className="eom-certificate-bottom">
-              <span>WITH APPRECIATION</span>
+              <span>THANK YOU</span>
               <span className="eom-certificate-stamp"><Trophy size={16} /></span>
               <span>KAIRO DESIGNS</span>
             </div>
@@ -139,13 +139,13 @@ export default function TeamDirectory({ view }: { view: View }) {
                   <div className="member-expanded">
                     <div className="member-expanded-inner">
                     <div className="member-role-list">
-                      <span className="member-role-heading">Assigned Discord roles</span>
+                      <span className="member-role-heading">Discord roles</span>
                       {member.roles.length ? (
                         <div className="member-role-tags">
                           {member.roles.map((role) => <span className="member-role-tag" key={role.id}>{role.name}</span>)}
                         </div>
                       ) : (
-                        <span className="member-no-roles">No additional roles assigned.</span>
+                        <span className="member-no-roles">No other roles listed.</span>
                       )}
                     </div>
                     <a href={`https://discord.com/users/${member.id}`} target="_blank" rel="noreferrer">Discord profile <span aria-hidden="true">↗</span></a>
