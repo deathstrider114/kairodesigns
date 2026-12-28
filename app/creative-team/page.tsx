@@ -7,13 +7,13 @@ export default function CreativeTeam() {
   return (
     <SiteFrame>
       <section className="page-heading">
-        <h1>Creative team</h1>
-        <p className="page-intro">The people behind Kairo's visual work.</p>
+        <h1>Design team</h1>
+        <p className="page-intro">Meet the designers who work on our graphics and visual projects.</p>
       </section>
       <TeamDirectory view="creative" />
       <section className="route-cta">
-        <div><h2>Have a project in mind?</h2></div>
-        <Link href="/contact">Talk to Kairo <ArrowUpRight size={17} /></Link>
+        <div><h2>Need something designed?</h2></div>
+        <Link href="/contact">Get in touch <ArrowUpRight size={17} /></Link>
       </section>
     </SiteFrame>
   );
