@@ -44,26 +44,26 @@ export default function Home() {
       <SiteFrame>
         <section className="hero">
           <div className="hero-copy">
-            <p className="home-location">Independent creative studio</p>
-            <h1>Design for<br />people building<br /><span>something.</span></h1>
+            <p className="home-location">Design studio</p>
+            <h1>Good ideas<br />deserve good<br /><span>design.</span></h1>
             <div className="hero-bottom">
-              <p>Kairo works across Discord, Roblox and the web. We help turn rough ideas into considered, finished work.</p>
-              <Link className="hero-link" href="/services">See what we do <ArrowUpRight size={17} /></Link>
+              <p>We make graphics, build websites and help communities get their look together. From a first idea to the finished result, we make the process straightforward.</p>
+              <Link className="hero-link" href="/services">Our services <ArrowUpRight size={17} /></Link>
             </div>
           </div>
           <div className="hero-logo"><img src={logo} alt="Kairo Designs" /></div>
         </section>
 
         <section className="home-links">
-          <Link href="/services"><span><strong>Services</strong><small>Design and development</small></span><ArrowUpRight /></Link>
-          <Link href="/work"><span><strong>Work</strong><small>A look at what we make</small></span><ArrowUpRight /></Link>
+          <Link href="/services"><span><strong>Services</strong><small>What we can help with</small></span><ArrowUpRight /></Link>
+          <Link href="/work"><span><strong>Work</strong><small>Recent projects</small></span><ArrowUpRight /></Link>
           <Link href="/about"><span><strong>About</strong><small>Who we are</small></span><ArrowUpRight /></Link>
         </section>
 
         <section className="home-section home-services">
           <div className="home-section-heading">
-            <div><span>WHAT WE DO</span><h2>Different skills.<br />One creative team.</h2></div>
-            <Link href="/services">Explore services <ArrowUpRight size={16} /></Link>
+            <div><span>OUR SERVICES</span><h2>A bit of everything.<br />Done properly.</h2></div>
+            <Link href="/services">See all services <ArrowUpRight size={16} /></Link>
           </div>
           <div className="home-service-grid">
             {services.map((service) => (
@@ -78,8 +78,8 @@ export default function Home() {
 
         <section className="home-section home-featured-work">
           <div className="home-section-heading">
-            <div><span>SELECTED WORK</span><h2>A few things<br />we've worked on.</h2></div>
-            <Link href="/work">View all work <ArrowUpRight size={16} /></Link>
+            <div><span>RECENT PROJECTS</span><h2>Some of our<br />recent work.</h2></div>
+            <Link href="/work">More projects <ArrowUpRight size={16} /></Link>
           </div>
           <div className="home-featured-grid">
             {featuredWork.map((project) => (
@@ -93,12 +93,12 @@ export default function Home() {
         </section>
 
         <section className="home-team-strip">
-          <div><span>THE PEOPLE BEHIND THE WORK</span><h2>Good work comes<br />from good people.</h2></div>
-          <p>Meet the people across Kairo's teams, from management and support to the creative team.</p>
-          <Link href="/team">Meet the team <ArrowUpRight size={17} /></Link>
+          <div><span>THE TEAM</span><h2>Meet the people<br />behind Kairo.</h2></div>
+          <p>Get to know the people working across our creative, support and management teams.</p>
+          <Link href="/team">See the team <ArrowUpRight size={17} /></Link>
         </section>
 
-        <section className="contact home-contact"><div><h2>Have something in mind?</h2><p>Come talk to us in Discord.</p></div><Link href="/contact">Get in touch <ArrowUpRight size={17} /></Link></section>
+        <section className="contact home-contact"><div><h2>Need a hand with a project?</h2><p>Send us a message on Discord.</p></div><Link href="/contact">Get in touch <ArrowUpRight size={17} /></Link></section>
       </SiteFrame>
     </div>
   );
