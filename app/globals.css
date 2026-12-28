@@ -2493,3 +2493,27 @@ a:focus-visible,button:focus-visible { outline:2px solid #cbb1e5;outline-offset:
 @media(prefers-reduced-motion:reduce) {
   .home-atmosphere > .ab-canvas { transition:none; }
 }
+
+
+/* Aurora visibility fix: keep the canvas visible beneath the page content. */
+.home-atmosphere > .ab-canvas {
+  position:absolute !important;
+  inset:0 auto auto 0 !important;
+  z-index:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:1550px !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+}
+.home-atmosphere > .route-main {
+  position:relative !important;
+  z-index:1 !important;
+  background:transparent !important;
+}
+.home-atmosphere.ab-fallback > .ab-canvas {
+  display:none !important;
+}
+@media(max-width:600px) {
+  .home-atmosphere > .ab-canvas { height:1750px !important; }
+}
