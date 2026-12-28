@@ -8,7 +8,7 @@ import { SiteFrame } from "../components/SiteShell";
 const projects = [
   {
     title: "PDP Infraction",
-    category: "Graphic design",
+    category: "Graphics",
     image: "https://i.postimg.cc/htq03K7Y/pdpinfraction.png",
     alt: "PDP Infraction design",
   },
@@ -20,7 +20,7 @@ const projects = [
   },
   {
     title: "Seshy Support",
-    category: "Community graphics",
+    category: "Discord graphics",
     image: "https://i.postimg.cc/hvd9pY4B/seshysupport.png",
     alt: "Seshy Support design",
   },
@@ -47,7 +47,7 @@ export default function Work() {
     <SiteFrame>
       <section className="page-heading">
         <h1>Work</h1>
-        <p className="page-intro">A selection of graphics and creative work from Kairo.</p>
+        <p className="page-intro">A few projects we've worked on. Select one to see it in more detail.</p>
       </section>
 
       <section className="work-gallery" aria-label="Selected designs">
@@ -96,7 +96,7 @@ export default function Work() {
       )}
 
       <section className="route-cta">
-        <div><h2>Have something in mind?</h2></div>
+        <div><h2>Have a project for us?</h2></div>
         <Link href="/contact">Get in touch <ArrowUpRight size={17}/></Link>
       </section>
     </SiteFrame>
