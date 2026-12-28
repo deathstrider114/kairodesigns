@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RefreshCw, Users, Trophy } from "lucide-react";
+import { ArrowUpRight, RefreshCw, Users, Trophy, X } from "lucide-react";
 
 type View = "team" | "creative" | "employee";
 type MemberRole = { id: string; name: string };
@@ -12,6 +12,7 @@ export default function TeamDirectory({ view }: { view: View }) {
   const [groups, setGroups] = useState<Group[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedMember, setSelectedMember] = useState<Member | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -43,6 +44,20 @@ export default function TeamDirectory({ view }: { view: View }) {
       cancelled = true;
     };
   }, [view]);
+
+  useEffect(() => {
+    if (!selectedMember) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedMember(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [selectedMember]);
 
   if (loading) {
     return (
@@ -117,48 +132,66 @@ export default function TeamDirectory({ view }: { view: View }) {
   }
 
   return (
-    <div className="team-directory">
-      {groups.map((group) => (
-        <section className="directory-group" key={group.name}>
-          <div className="directory-heading">
-            <h2>{group.name}</h2>
-            <span>{group.members.length} {group.members.length === 1 ? "member" : "members"}</span>
-          </div>
-          {group.members.length ? (
-            <div className="member-grid">
-              {group.members.map((member) => (
-                <details className="member-card" key={member.id}>
-                  <summary>
+    <>
+      <div className="team-directory">
+        {groups.map((group) => (
+          <section className="directory-group" key={group.name}>
+            <div className="directory-heading">
+              <h2>{group.name}</h2>
+              <span>{group.members.length} {group.members.length === 1 ? "member" : "members"}</span>
+            </div>
+            {group.members.length ? (
+              <div className="member-grid">
+                {group.members.map((member) => (
+                  <button className="member-select-card" key={member.id} type="button" onClick={() => setSelectedMember(member)} aria-label={`View ${member.name}'s profile`}>
                     <img src={member.avatar} alt="" loading="lazy" />
-                    <span className="member-details">
+                    <span className="member-select-details">
                       <strong>{member.name}</strong>
                       <span>@{member.username}</span>
                     </span>
-                    <span className="member-expand" aria-hidden="true">+</span>
-                  </summary>
-                  <div className="member-expanded">
-                    <div className="member-expanded-inner">
-                    <div className="member-role-list">
-                      <span className="member-role-heading">Discord roles</span>
-                      {member.roles.length ? (
-                        <div className="member-role-tags">
-                          {member.roles.map((role) => <span className="member-role-tag" key={role.id}>{role.name}</span>)}
-                        </div>
-                      ) : (
-                        <span className="member-no-roles">No other roles listed.</span>
-                      )}
-                    </div>
-                    <a href={`https://discord.com/users/${member.id}`} target="_blank" rel="noreferrer">Discord profile <span aria-hidden="true">↗</span></a>
-                    </div>
-                  </div>
-                </details>
-              ))}
+                    <ArrowUpRight className="member-select-arrow" size={18} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="directory-empty">No members in this team yet.</p>
+            )}
+          </section>
+        ))}
+      </div>
+
+      {selectedMember && (
+        <div className="member-profile-backdrop" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setSelectedMember(null);
+        }}>
+          <section className="member-profile-dialog" role="dialog" aria-modal="true" aria-labelledby="member-profile-name">
+            <button className="member-profile-close" type="button" onClick={() => setSelectedMember(null)} aria-label="Close profile">
+              <X size={19} />
+            </button>
+            <div className="member-profile-heading">
+              <img src={selectedMember.avatar} alt="" />
+              <div>
+                <h2 id="member-profile-name">{selectedMember.name}</h2>
+                <p>@{selectedMember.username}</p>
+              </div>
             </div>
-          ) : (
-            <p className="directory-empty">No members in this team yet.</p>
-          )}
-        </section>
-      ))}
-    </div>
+            <div className="member-profile-divider" />
+            <div className="member-profile-roles">
+              <h3>Roles</h3>
+              {selectedMember.roles.length ? (
+                <ul>
+                  {selectedMember.roles.map((role) => <li key={role.id}>{role.name}</li>)}
+                </ul>
+              ) : (
+                <p>No additional roles to display.</p>
+              )}
+            </div>
+            <a className="member-profile-link" href={`https://discord.com/users/${selectedMember.id}`} target="_blank" rel="noreferrer">
+              View Discord profile <ArrowUpRight size={17} />
+            </a>
+          </section>
+        </div>
+      )}
+    </>
   );
 }
