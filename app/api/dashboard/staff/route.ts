@@ -41,14 +41,13 @@ export async function PATCH(request:NextRequest) {
   const {sql,session,access}=a;
   const allowed=type==="ticket"?access.support||access.oversight:type==="order"?access.design||access.oversight:false;
   if(!allowed)return NextResponse.json({error:"Your Discord role doesn't have access to this queue."},{status:403});
-  const table=type==="ticket"?"tickets":"orders"; const idColumn="id";
-  const rows=await sql`SELECT id,customer_id,assigned_to FROM tickets WHERE id=${id} LIMIT 1`;
-  const target=type==="ticket"?rows[0]:(await sql`SELECT id,customer_id,assigned_to FROM orders WHERE id=${id} LIMIT 1`)[0];
+  const target=type==="ticket"?(await sql`SELECT id,customer_id,assigned_to FROM tickets WHERE id=${id} LIMIT 1`)[0]:(await sql`SELECT id,customer_id,assigned_to FROM orders WHERE id=${id} LIMIT 1`)[0];
   if(!target)return NextResponse.json({error:"That item no longer exists."},{status:404});
   if(!access.elevated&&!access.oversight&&target.assigned_to&&target.assigned_to!==session.id)return NextResponse.json({error:"This item is assigned to another staff member."},{status:403});
   await sql`INSERT INTO users (discord_id,username,display_name) VALUES (${session.id},${session.username},${session.globalName||session.username}) ON CONFLICT (discord_id) DO UPDATE SET username=EXCLUDED.username,display_name=EXCLUDED.display_name,updated_at=NOW()`;
   if(action==="claim") {
-   await sql`UPDATE tickets SET assigned_to=${session.id},updated_at=NOW() WHERE id=${id}`.then(async()=>{if(type==="order")await sql`UPDATE orders SET assigned_to=${session.id},updated_at=NOW() WHERE id=${id}`;});
+   if(type==="ticket")await sql`UPDATE tickets SET assigned_to=${session.id},updated_at=NOW() WHERE id=${id}`;
+   else await sql`UPDATE orders SET assigned_to=${session.id},updated_at=NOW() WHERE id=${id}`;
   } else if(action==="status") {
    const valid=type==="ticket"?["open","waiting","resolved","closed"]:["pending","reviewing","in_progress","revision","completed","cancelled"];
    if(!body.status||!valid.includes(body.status))return NextResponse.json({error:"Invalid status."},{status:400});
