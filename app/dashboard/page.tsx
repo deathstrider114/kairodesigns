@@ -1,6 +1,7 @@
 "use client";
 
 import "./dashboard.css";
+import StaffWorkspace from "./StaffWorkspace";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, BadgeCheck, Brush, ClipboardList, Headset, LayoutDashboard, LogOut, MessageSquare, Package, Plus, ShieldCheck, ShoppingBag, Ticket, Users } from "lucide-react";
@@ -70,12 +71,7 @@ export default function DashboardPage(){
     <section className="dash-section" id="support"><div className="dash-section-heading"><div><span>SUPPORT</span><h2>Support tickets</h2></div><button className="dash-text-button" onClick={()=>setModal("ticket")}>New ticket <Plus size={14}/></button></div>
      {dashboard?.tickets.length?<div className="dash-record-list">{dashboard.tickets.map(item=><article key={item.id}><span className="dash-record-icon"><Ticket size={17}/></span><div><strong>#{item.number} · {item.subject}</strong><small>{new Date(item.updatedAt).toLocaleDateString()}</small></div><span className={"dash-record-status "+item.status}>{labels[item.status]||item.status}</span></article>)}</div>:<div className="dash-empty-state"><span><Headset size={20}/></span><div><strong>No support tickets.</strong><p>Start a private conversation with the Kairo team whenever you need help.</p></div><button onClick={()=>setModal("ticket")}>Create a ticket <ArrowRight size={14}/></button></div>}
     </section>
-    {p?.staff&&<section className="dash-section dash-staff-section" id="staff"><div className="dash-section-heading"><div><span>STAFF TOOLS</span><h2>Staff tools</h2></div><p>Shown based on your Discord roles</p></div><div className="dash-feature-grid">
-     {(p.customerRelations||p.management||p.executives)&&<article className="dash-feature"><span className="dash-feature-icon"><Headset/></span><span className="dash-feature-copy"><strong>Customer Relations</strong><small>Handle questions and reply to support tickets.</small></span></article>}
-     {p.designers&&<article className="dash-feature"><span className="dash-feature-icon"><Brush/></span><span className="dash-feature-copy"><strong>Design workspace</strong><small>View design requests assigned to you.</small></span></article>}
-     {p.packaging&&<article className="dash-feature"><span className="dash-feature-icon"><Package/></span><span className="dash-feature-copy"><strong>Packaging queue</strong><small>View packaging tasks assigned to you.</small></span></article>}
-     {(p.supervision||p.management||p.executives)&&<article className="dash-feature"><span className="dash-feature-icon"><Users/></span><span className="dash-feature-copy"><strong>Staff oversight</strong><small>Help manage the team and day-to-day work.</small></span></article>}
-    </div></section>}
+    {p?.staff&&<StaffWorkspace userId={user.id}/>}
     <footer className="dash-footer"><span>© 2026 Kairo Designs</span><span>Access is checked using your Discord roles</span></footer>
    </div>
   </section>
