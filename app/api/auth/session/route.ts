@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
     const has = (id: string) => roles.includes(id);
     const permissions = {
       customerRelations: has(ROLE_IDS.customerRelations),
-      designers: has(ROLE_IDS.designers) || has(ROLE_IDS.packaging),
+      designers: has(ROLE_IDS.designers),
       packaging: has(ROLE_IDS.packaging),
       supervision: has(ROLE_IDS.supervision),
       management: has(ROLE_IDS.management),
