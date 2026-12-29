@@ -17,7 +17,7 @@ async function auth(request:NextRequest) {
  const roles=(await response.json() as {roles:string[]}).roles;
  const has=(id:string)=>roles.includes(id);
  const elevated=has(R.management)||has(R.executives);
- const access:Access={support:has(R.support)||has(R.supervision)||elevated,design:has(R.design)||has(R.packaging)||has(R.supervision)||elevated,packaging:has(R.packaging)||elevated,oversight:has(R.supervision)||elevated,elevated,staff:Object.values(R).some(has)};
+ const access:Access={support:has(R.support)||has(R.supervision)||elevated,design:has(R.design)||has(R.supervision)||elevated,packaging:has(R.packaging)||elevated,oversight:has(R.supervision)||elevated,elevated,staff:Object.values(R).some(has)};
  if(!access.staff) return {error:NextResponse.json({error:"Staff access required."},{status:403})} as const;
  if(!process.env.DATABASE_URL) return {error:NextResponse.json({error:"DATABASE_URL is not configured."},{status:503})} as const;
  return {session,access,sql:neon(process.env.DATABASE_URL)} as const;
@@ -27,7 +27,7 @@ export async function GET(request:NextRequest) {
  try {
   const {sql,session,access}=a;
   const orders=access.elevated||access.oversight ? await sql`SELECT o.id,o.order_number AS number,o.title,o.service,o.status,o.updated_at AS "updatedAt",o.assigned_to AS "assignedTo",u.display_name AS "customerName",u.username AS "customerUsername" FROM orders o LEFT JOIN users u ON u.discord_id=o.customer_id ORDER BY o.updated_at DESC LIMIT 100`
-   : access.design ? await sql`SELECT o.id,o.order_number AS number,o.title,o.service,o.status,o.updated_at AS "updatedAt",o.assigned_to AS "assignedTo",u.display_name AS "customerName",u.username AS "customerUsername" FROM orders o LEFT JOIN users u ON u.discord_id=o.customer_id WHERE o.assigned_to=${session.id} OR o.assigned_to IS NULL ORDER BY o.updated_at DESC LIMIT 100` : [];
+   : (access.design||access.packaging) ? await sql`SELECT o.id,o.order_number AS number,o.title,o.service,o.status,o.updated_at AS "updatedAt",o.assigned_to AS "assignedTo",u.display_name AS "customerName",u.username AS "customerUsername" FROM orders o LEFT JOIN users u ON u.discord_id=o.customer_id WHERE o.assigned_to=${session.id} OR o.assigned_to IS NULL ORDER BY o.updated_at DESC LIMIT 100` : [];
   const tickets=access.elevated||access.oversight ? await sql`SELECT t.id,t.ticket_number AS number,t.subject,t.category,t.status,t.updated_at AS "updatedAt",t.assigned_to AS "assignedTo",u.display_name AS "customerName",u.username AS "customerUsername" FROM tickets t LEFT JOIN users u ON u.discord_id=t.customer_id ORDER BY t.updated_at DESC LIMIT 100`
    : access.support ? await sql`SELECT t.id,t.ticket_number AS number,t.subject,t.category,t.status,t.updated_at AS "updatedAt",t.assigned_to AS "assignedTo",u.display_name AS "customerName",u.username AS "customerUsername" FROM tickets t LEFT JOIN users u ON u.discord_id=t.customer_id WHERE t.assigned_to=${session.id} OR t.assigned_to IS NULL ORDER BY t.updated_at DESC LIMIT 100` : [];
   return NextResponse.json({orders,tickets,access},{headers:{"Cache-Control":"no-store"}});
@@ -39,7 +39,7 @@ export async function PATCH(request:NextRequest) {
   const body=await request.json() as {type?:"order"|"ticket";id?:string;action?:"status"|"claim"|"reply";status?:string;message?:string};
   const {type,id,action}=body; if(!type||!id||!action)return NextResponse.json({error:"Missing staff action details."},{status:400});
   const {sql,session,access}=a;
-  const allowed=type==="ticket"?access.support||access.oversight:type==="order"?access.design||access.oversight:false;
+  const allowed=type==="ticket"?access.support||access.oversight:type==="order"?access.design||access.packaging||access.oversight:false;
   if(!allowed)return NextResponse.json({error:"Your Discord role doesn't have access to this queue."},{status:403});
   const target=type==="ticket"?(await sql`SELECT id,customer_id,assigned_to FROM tickets WHERE id=${id} LIMIT 1`)[0]:(await sql`SELECT id,customer_id,assigned_to FROM orders WHERE id=${id} LIMIT 1`)[0];
   if(!target)return NextResponse.json({error:"That item no longer exists."},{status:404});
