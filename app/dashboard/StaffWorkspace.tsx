@@ -17,7 +17,8 @@ export default function StaffWorkspace({userId}:{userId:string}) {
  return <section className="dash-section dash-staff-section" id="staff"><div className="dash-section-heading"><div><span>STAFF WORKSPACE</span><h2>Your team queues</h2></div><button className="dash-text-button" onClick={load}><RefreshCw size={14}/> Refresh</button></div>{error&&<div className="dash-alert">{error}</div>}<div className="staff-tabs">
  {data?.access.support&&<section><h3><Headset size={17}/> Customer Support <small>{data.tickets.length}</small></h3><p>Review customer tickets, claim conversations, update their status and reply.</p>{queue("ticket",data.tickets)}</section>}
  {data?.access.design&&<section><h3><Brush size={17}/> Design queue <small>{data.orders.length}</small></h3><p>Pick up new work, keep order progress updated and send customers an update.</p>{queue("order",data.orders)}</section>}
- {data?.access.packaging&&<section><h3><Package size={17}/> Packaging <small>Shared order queue</small></h3><p>Packaging team members can claim and update orders from the design queue.</p></section>}
+ {data?.access.packaging&&!data?.access.design&&<section><h3><Package size={17}/> Packaging queue <small>{data.orders.length}</small></h3><p>Claim incoming work, keep packaging progress updated and send customers an update.</p>{queue("order",data.orders)}</section>}
+ {data?.access.packaging&&data?.access.design&&<section><h3><Package size={17}/> Packaging access</h3><p>Your Packaging role is active alongside your Creative Team access. Orders are managed in the design queue above.</p></section>}
  {data?.access.oversight&&<section><h3><ShieldCheck size={17}/> Staff oversight</h3><p>Supervision, Management and the Board can review both queues. Management and the Board can access all staff actions.</p><div className="staff-oversight-note"><Users size={17}/> {data.orders.length} orders and {data.tickets.length} tickets currently visible.</div></section>}
  </div></section>;
 }
