@@ -1,11 +1,12 @@
 "use client";
 import { useEffect,useState } from "react";
-import { ArrowRight,Brush,Check,ChevronDown,Headset,Package,RefreshCw,ShieldCheck,Users } from "lucide-react";
+import { ArrowRight,Brush,Check,Headset,Package,RefreshCw,ShieldCheck,Users } from "lucide-react";
 type Row={id:string;number:number;title?:string;subject?:string;service?:string;category?:string;status:string;updatedAt:string;assignedTo:string|null;customerName?:string;customerUsername?:string};
 type Data={orders:Row[];tickets:Row[];access:{support:boolean;design:boolean;packaging:boolean;oversight:boolean;elevated:boolean}};
 const orderStates=["pending","reviewing","in_progress","revision","completed","cancelled"];
 const ticketStates=["open","waiting","resolved","closed"];
-const pretty=(s:string)=>({pending:"Awaiting review",reviewing:"Being reviewed",in_progress:"In progress",revision:"Revision requested",completed:"Completed",cancelled:"Cancelled",open:"Open",waiting:"Awaiting reply",resolved:"Resolved",closed:"Closed"}[s]||s);
+const statusLabels:Record<string,string>={pending:"Awaiting review",reviewing:"Being reviewed",in_progress:"In progress",revision:"Revision requested",completed:"Completed",cancelled:"Cancelled",open:"Open",waiting:"Awaiting reply",resolved:"Resolved",closed:"Closed"};
+const pretty=(s:string)=>statusLabels[s]||s;
 export default function StaffWorkspace({userId}:{userId:string}) {
  const [data,setData]=useState<Data|null>(null);const [busy,setBusy]=useState("");const [error,setError]=useState("");const [reply,setReply]=useState<Record<string,string>>({});
  async function load(){setError("");try{const r=await fetch("/api/dashboard/staff",{cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.error||"Couldn't load staff workspace.");setData(j);}catch(e){setError(e instanceof Error?e.message:"Couldn't load staff workspace.");}}
