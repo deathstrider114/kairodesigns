@@ -17,7 +17,7 @@ async function auth(request:NextRequest) {
  const roles=(await response.json() as {roles:string[]}).roles;
  const has=(id:string)=>roles.includes(id);
  const elevated=has(R.management)||has(R.executives);
- const access:Access={support:has(R.support)||elevated,design:has(R.design)||has(R.packaging)||elevated,packaging:has(R.packaging)||elevated,oversight:has(R.supervision)||elevated,elevated,staff:Object.values(R).some(has)};
+ const access:Access={support:has(R.support)||has(R.supervision)||elevated,design:has(R.design)||has(R.packaging)||has(R.supervision)||elevated,packaging:has(R.packaging)||elevated,oversight:has(R.supervision)||elevated,elevated,staff:Object.values(R).some(has)};
  if(!access.staff) return {error:NextResponse.json({error:"Staff access required."},{status:403})} as const;
  if(!process.env.DATABASE_URL) return {error:NextResponse.json({error:"DATABASE_URL is not configured."},{status:503})} as const;
  return {session,access,sql:neon(process.env.DATABASE_URL)} as const;
